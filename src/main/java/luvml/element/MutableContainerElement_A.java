@@ -118,7 +118,10 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
             else if (text instanceof Frag_I<?> f) addContent(f);
             else throw new IllegalArgumentException("<" + tagName() + "> content argument " + (i + 1) + " is a "
                 + text.getClass().getSimpleName() + " (" + text + "). Content takes strings and fragments only;"
-                + (text instanceof Enum<?> ? " a CSS class goes in class_(...)." : " convert it with toString() if it is meant as text."));
+                + (text instanceof Enum<?> ? " a CSS class goes in class_(...)."
+                   : text.getClass().getName().startsWith("luvs.") ? " CSS goes in style(...) or styleAttr(...); for an"
+                       + " obsolete HTML attribute of the same name (border, color, align, ...) use luvml.legacy.A."
+                   : " convert it with toString() if it is meant as text."));
         }
         return self();
     }
