@@ -6,7 +6,7 @@ import luvml.o.XHtmlStringRenderer;
 import static luvml.E.div;
 import static luvml.E.p;
 import static luvml.T.raw;
-import static luvml.T.text;
+import static luvml.E.text;
 
 public class RawTextVerification {
 

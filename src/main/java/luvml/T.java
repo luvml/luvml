@@ -11,29 +11,15 @@ public final class T {
         // Utility class
     }
 
-    /**
-     * Creates an inline Text node (common case). Its content will be escaped by a renderer.
-     * Flows with content without structural boundaries for AI comprehension.
-     * @param content The raw, unescaped text.
-     * @return A new inline Text node.
-     */
-    public static InlineText text(String content) {
-        return new InlineText(content);
-    }
-    
-    /**
-     * alias and override over text
-     */
-    public static InlineText t(String content) {
-        return text(content);
-    }
+    // text(...) and t(...) live only in E (luvml.E.text), which every luvml file imports. They used to be here too,
+    // which made text(...) ambiguous whenever both E.* and T.* were imported.
 
     /**
      * UNSAFE. Creates an inline text node whose content is emitted BYTE-FOR-BYTE by every
      * renderer -- no whitespace normalization, no HTML escaping. Only use with content you
      * already trust or have already escaped yourself; passing unescaped user input here is
      * an XSS vector, identical in effect to string-concatenating HTML by hand, which is
-     * exactly what this DSL otherwise exists to prevent. Prefer {@link #text(String)} unless
+     * exactly what this DSL otherwise exists to prevent. Prefer {@link E#text(String)} unless
      * you have specifically measured that escaping this content is a real, current cost.
      * @param content The content to emit verbatim.
      * @return A new inline raw text node.

@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 import static luvml.A.stringAttribute;
 import static luvml.T.comment;
-import static luvml.T.text;
+import static luvml.E.text;
 import luvx.Attr_I;
 import luvx.Node_I;
 

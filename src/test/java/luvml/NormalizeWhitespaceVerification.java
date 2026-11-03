@@ -24,7 +24,7 @@ public class NormalizeWhitespaceVerification {
     }
 
     private static void check(String label, String input, String expectedNormalized) {
-        var actual = HtmlRenderer.asString(p(T.text(input)));
+        var actual = HtmlRenderer.asString(p(E.text(input)));
         var expected = "<p>" + expectedNormalized + "</p>";
         if (!actual.equals(expected)) {
             throw new AssertionError(label + ": expected [" + expected + "] but got [" + actual + "]");

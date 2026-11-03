@@ -84,7 +84,17 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     final I addFragment(Frag_I fragment){
         switch (fragment.fragType()) {
             case Attr_T  a -> attributes.put(a.attr().name(), a.attr().value());
-            case Node_T  n -> children.add(n.node());
+            case Node_T  n -> {
+                // title(...) is the <title> element; the tooltip attribute is titleAttr(...). Writing
+                // button(title("tip"), "Go") would otherwise put a stray <title> inside the button, silently.
+                if (n.node() instanceof luvx.composable.HasTagName<?> t && "title".equals(t.tagName())
+                        && !"head".equals(tagName()) && !"svg".equals(tagName())
+                        && luvml.HtmlElementData.ALL_ELEMENTS.containsKey(tagName())) {
+                    throw new IllegalArgumentException("<title> belongs in <head>, not in <" + tagName()
+                        + ">. For a tooltip use titleAttr(...).");
+                }
+                children.add(n.node());
+            }
             case Frags_T f -> {
                 if (f.frags() instanceof DynamicFrag dynamicFrag) {
                     hasDynamicChild = true;

@@ -8,7 +8,7 @@ import luvx.composable.HasTextContent;
  * normalization and HTML escaping -- the renderer emits {@link #wholeText()} verbatim.
  * Only use with content you already trust or have already escaped yourself; passing
  * unescaped user input here is an XSS vector, no different than string-concatenating
- * HTML by hand. Prefer {@code T.text(...)} unless you have specifically measured that
+ * HTML by hand. Prefer {@code text(...)} (luvml.E) unless you have specifically measured that
  * escaping this content is a real cost and you can guarantee it is safe.
  */
 abstract class RawText_A<T extends RawText_A<T>> implements Text_I<T>, HasTextContent<T> {

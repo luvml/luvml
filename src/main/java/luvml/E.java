@@ -91,11 +91,11 @@ public final class E {
   }
 
   public static InlineText text(String content) {
-    return T.text(content);
+    return new InlineText(content);
   }
 
   public static InlineText t(String content) {
-    return T.t(content);
+    return new InlineText(content);
   }
 
   public static InlineContainerElement a(Frag_I<?>... fragments) {
@@ -408,10 +408,6 @@ public final class E {
 
   public static InlineContainerElement data(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("data", fragments);
-  }
-
-  public static InlineContainerElement data(CharSequence... textContent) {
-    return inlineContainer("data", textContent);
   }
 
   public static InlineContainerElement data() {
@@ -1768,10 +1764,6 @@ public final class E {
 
   public static InlineContainerElement var(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("var", fragments);
-  }
-
-  public static InlineContainerElement var(CharSequence... textContent) {
-    return inlineContainer("var", textContent);
   }
 
   public static InlineContainerElement var() {
