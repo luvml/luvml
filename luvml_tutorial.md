@@ -9,13 +9,13 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvml</artifactId>
-	<version>2.2</version>
+	<version>2.5</version>
 </dependency>
 ```
 
 GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](../luvs/luvs_tutorial.md)** (type-safe CSS), **[luvue](../luvue/README.md)** (Vue templates).
 
-**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.2/luvml-2.2.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
+**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.5/luvml-2.5.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
 
 ## Looking things up: `jacli`
 
@@ -51,7 +51,7 @@ This block is complete: with it nothing needs qualifying.
 
 ## Names: the whole rule set
 
-- **Elements keep their HTML name.** When an attribute has the same name as an element, the attribute gets `Attr`: `titleAttr`, `spanAttr`, `labelAttr`, `formAttr`, `styleAttr`. So `title("Page")` is always the `<title>` element and `button(titleAttr("Save"), "Save")` is the tooltip. `data(name, value)` is the `data-*` attribute; the rare `<data>` element is `data(value("8"), text("Eight"))`.
+- **Elements keep their HTML name.** When an attribute has the same name as an element, the attribute gets `Attr`: `titleAttr`, `spanAttr`, `labelAttr`, `formAttr`, `styleAttr`. So `title("Page")` is always the `<title>` element and `button(titleAttr("Save"), "Save")` is the tooltip. `data(name, value)` is the `data-*` attribute and `data(value("8"), "Eight")` the `<data>` element; `data("x")` alone does not compile.
 - **Java keywords get `_`:** `class_`, `for_`.
 - **Inside an enum, a few attributes are hidden by the enum's own methods** (`Enum.name()`, and a luvs `CssClass`'s pseudo-classes `checked()`, `disabled()`, `required()`, `placeholder()`). Use the `_` form there: `name_(..)`, `checked_(..)`, `disabled_()`, `required_()`, `placeholder_(..)`. The `_` forms work everywhere.
 - **`type` is spelled out:** `typeText()`, `typeEmail()`, `typeCheckbox()`, `typeSubmit()`, `typeTextCss()` ... (`jacli api --name type`).

@@ -410,6 +410,10 @@ public final class E {
     return inlineContainer("data", fragments);
   }
 
+  public static InlineContainerElement data(CharSequence... textContent) {
+    return inlineContainer("data", textContent);
+  }
+
   public static InlineContainerElement data() {
     return inlineContainer("data");
   }

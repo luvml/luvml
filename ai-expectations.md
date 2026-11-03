@@ -60,12 +60,13 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `kb.disabled()`, `line.and(cut, reading)`, classes instead of ids.
 - **Proposal: FIX** `attr(..)` and `Selector.and(..)`; TEACH "style by class, ids are for scripts".
 
-## Resolved in luvml 2.2 and luvs 2.1
+## Resolved in 2.5 (luvml and luvs)
 
 - **Strings and fragments cannot be mixed in one call.** Content takes strings and fragments mixed, and so does `frags(...)`. Any other `CharSequence` is refused at runtime with a message naming where it belongs.
 - **`checked(false)` / `selected(false)` rendered as present.** A false boolean attribute is now absent, and clears an earlier true one: `input(typeCheckbox(), checked(isAdmin))` just works. `if_(on, () -> checked())` also compiles inside `input(...)` now.
 - **`frags(a, b)` inferred a type the caller cannot see.** `frags(...)` returns `Frags<Frag_I<?>>`: `return frags(meta(..), link(..))` compiles, and `frags(list)` wraps any list of fragments.
 - **No `attr(name, value)`.** `A.attr(name, value)` exists (same as `C.strAttr`).
+- **`data` the attribute and `<data>` the element.** `data("user-id", "7")` is the attribute, `data(value("8"), "Eight")` the element, and `data("user-id")` without a value is a compile error (it used to be a silent `<data>user-id</data>`).
 - **`script` / `style` / `textarea` took attributes or content, not both.** They take both.
 - **`head(title("Page"))` rendered `<head title="Page">` (and `label`, `span`, `form` likewise), silently.** Elements keep their names; clashing attributes are `titleAttr`, `labelAttr`, `spanAttr`, `formAttr`, `styleAttr`. A `<title>` outside `<head>`/`<svg>` throws "For a tooltip use titleAttr(...)".
 - **`text(...)` ambiguous with both `E.*` and `T.*` imported.** `text` lives only in `E`.
