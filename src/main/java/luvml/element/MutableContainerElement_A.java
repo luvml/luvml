@@ -98,9 +98,10 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     }
     
     @Override
-    public final I addContent(String... textContent) {
+    public final I addContent(CharSequence... textContent) {
         for (var text : textContent) {
-            children.add(new InlineText(text));
+            if (text instanceof Frag_I<?> f) addContent(f);   // PROTOTYPE: a fragment in the mixed list takes its own path
+            else children.add(new InlineText(text.toString()));
         }
         return self();
     }

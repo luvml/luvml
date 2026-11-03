@@ -41,7 +41,7 @@ public final class E {
     }
   }
 
-  public static BlockContainerElement blockContainer(String tagName, String... textContent) {
+  public static BlockContainerElement blockContainer(String tagName, CharSequence... textContent) {
     return new BlockContainerElement(tagName).addContent(textContent);
   }
 
@@ -65,7 +65,7 @@ public final class E {
     }
   }
 
-  public static InlineContainerElement inlineContainer(String tagName, String... textContent) {
+  public static InlineContainerElement inlineContainer(String tagName, CharSequence... textContent) {
     return new InlineContainerElement(tagName).addContent(textContent);
   }
 
@@ -105,7 +105,7 @@ public final class E {
     return inlineContainer("a", fragments);
   }
 
-  public static InlineContainerElement a(String... textContent) {
+  public static InlineContainerElement a(CharSequence... textContent) {
     return inlineContainer("a", textContent);
   }
 
@@ -121,7 +121,7 @@ public final class E {
     return inlineContainer("abbr", fragments);
   }
 
-  public static InlineContainerElement abbr(String... textContent) {
+  public static InlineContainerElement abbr(CharSequence... textContent) {
     return inlineContainer("abbr", textContent);
   }
 
@@ -137,7 +137,7 @@ public final class E {
     return blockContainer("address", fragments);
   }
 
-  public static BlockContainerElement address(String... textContent) {
+  public static BlockContainerElement address(CharSequence... textContent) {
     return blockContainer("address", textContent);
   }
 
@@ -161,7 +161,7 @@ public final class E {
     return blockContainer("article", fragments);
   }
 
-  public static BlockContainerElement article(String... textContent) {
+  public static BlockContainerElement article(CharSequence... textContent) {
     return blockContainer("article", textContent);
   }
 
@@ -177,7 +177,7 @@ public final class E {
     return blockContainer("aside", fragments);
   }
 
-  public static BlockContainerElement aside(String... textContent) {
+  public static BlockContainerElement aside(CharSequence... textContent) {
     return blockContainer("aside", textContent);
   }
 
@@ -193,7 +193,7 @@ public final class E {
     return inlineContainer("audio", fragments);
   }
 
-  public static InlineContainerElement audio(String... textContent) {
+  public static InlineContainerElement audio(CharSequence... textContent) {
     return inlineContainer("audio", textContent);
   }
 
@@ -209,7 +209,7 @@ public final class E {
     return inlineContainer("b", fragments);
   }
 
-  public static InlineContainerElement b(String... textContent) {
+  public static InlineContainerElement b(CharSequence... textContent) {
     return inlineContainer("b", textContent);
   }
 
@@ -233,7 +233,7 @@ public final class E {
     return inlineContainer("bdi", fragments);
   }
 
-  public static InlineContainerElement bdi(String... textContent) {
+  public static InlineContainerElement bdi(CharSequence... textContent) {
     return inlineContainer("bdi", textContent);
   }
 
@@ -249,7 +249,7 @@ public final class E {
     return inlineContainer("bdo", fragments);
   }
 
-  public static InlineContainerElement bdo(String... textContent) {
+  public static InlineContainerElement bdo(CharSequence... textContent) {
     return inlineContainer("bdo", textContent);
   }
 
@@ -265,7 +265,7 @@ public final class E {
     return blockContainer("blockquote", fragments);
   }
 
-  public static BlockContainerElement blockquote(String... textContent) {
+  public static BlockContainerElement blockquote(CharSequence... textContent) {
     return blockContainer("blockquote", textContent);
   }
 
@@ -281,7 +281,7 @@ public final class E {
     return blockContainer("body", fragments);
   }
 
-  public static BlockContainerElement body(String... textContent) {
+  public static BlockContainerElement body(CharSequence... textContent) {
     return blockContainer("body", textContent);
   }
 
@@ -305,7 +305,7 @@ public final class E {
     return inlineContainer("button", fragments);
   }
 
-  public static InlineContainerElement button(String... textContent) {
+  public static InlineContainerElement button(CharSequence... textContent) {
     return inlineContainer("button", textContent);
   }
 
@@ -321,7 +321,7 @@ public final class E {
     return inlineContainer("canvas", fragments);
   }
 
-  public static InlineContainerElement canvas(String... textContent) {
+  public static InlineContainerElement canvas(CharSequence... textContent) {
     return inlineContainer("canvas", textContent);
   }
 
@@ -337,7 +337,7 @@ public final class E {
     return blockContainer("caption", fragments);
   }
 
-  public static BlockContainerElement caption(String... textContent) {
+  public static BlockContainerElement caption(CharSequence... textContent) {
     return blockContainer("caption", textContent);
   }
 
@@ -353,7 +353,7 @@ public final class E {
     return inlineContainer("cite", fragments);
   }
 
-  public static InlineContainerElement cite(String... textContent) {
+  public static InlineContainerElement cite(CharSequence... textContent) {
     return inlineContainer("cite", textContent);
   }
 
@@ -369,7 +369,7 @@ public final class E {
     return inlineContainer("code", fragments);
   }
 
-  public static InlineContainerElement code(String... textContent) {
+  public static InlineContainerElement code(CharSequence... textContent) {
     return inlineContainer("code", textContent);
   }
 
@@ -393,7 +393,7 @@ public final class E {
     return blockContainer("colgroup", fragments);
   }
 
-  public static BlockContainerElement colgroup(String... textContent) {
+  public static BlockContainerElement colgroup(CharSequence... textContent) {
     return blockContainer("colgroup", textContent);
   }
 
@@ -409,7 +409,7 @@ public final class E {
     return inlineContainer("data", fragments);
   }
 
-  public static InlineContainerElement data(String... textContent) {
+  public static InlineContainerElement data(CharSequence... textContent) {
     return inlineContainer("data", textContent);
   }
 
@@ -425,7 +425,7 @@ public final class E {
     return inlineContainer("datalist", fragments);
   }
 
-  public static InlineContainerElement datalist(String... textContent) {
+  public static InlineContainerElement datalist(CharSequence... textContent) {
     return inlineContainer("datalist", textContent);
   }
 
@@ -441,7 +441,7 @@ public final class E {
     return blockContainer("dd", fragments);
   }
 
-  public static BlockContainerElement dd(String... textContent) {
+  public static BlockContainerElement dd(CharSequence... textContent) {
     return blockContainer("dd", textContent);
   }
 
@@ -457,7 +457,7 @@ public final class E {
     return inlineContainer("del", fragments);
   }
 
-  public static InlineContainerElement del(String... textContent) {
+  public static InlineContainerElement del(CharSequence... textContent) {
     return inlineContainer("del", textContent);
   }
 
@@ -473,7 +473,7 @@ public final class E {
     return blockContainer("details", fragments);
   }
 
-  public static BlockContainerElement details(String... textContent) {
+  public static BlockContainerElement details(CharSequence... textContent) {
     return blockContainer("details", textContent);
   }
 
@@ -489,7 +489,7 @@ public final class E {
     return inlineContainer("dfn", fragments);
   }
 
-  public static InlineContainerElement dfn(String... textContent) {
+  public static InlineContainerElement dfn(CharSequence... textContent) {
     return inlineContainer("dfn", textContent);
   }
 
@@ -505,7 +505,7 @@ public final class E {
     return blockContainer("dialog", fragments);
   }
 
-  public static BlockContainerElement dialog(String... textContent) {
+  public static BlockContainerElement dialog(CharSequence... textContent) {
     return blockContainer("dialog", textContent);
   }
 
@@ -521,7 +521,7 @@ public final class E {
     return blockContainer("div", fragments);
   }
 
-  public static BlockContainerElement div(String... textContent) {
+  public static BlockContainerElement div(CharSequence... textContent) {
     return blockContainer("div", textContent);
   }
 
@@ -537,7 +537,7 @@ public final class E {
     return blockContainer("dl", fragments);
   }
 
-  public static BlockContainerElement dl(String... textContent) {
+  public static BlockContainerElement dl(CharSequence... textContent) {
     return blockContainer("dl", textContent);
   }
 
@@ -553,7 +553,7 @@ public final class E {
     return blockContainer("dt", fragments);
   }
 
-  public static BlockContainerElement dt(String... textContent) {
+  public static BlockContainerElement dt(CharSequence... textContent) {
     return blockContainer("dt", textContent);
   }
 
@@ -569,7 +569,7 @@ public final class E {
     return inlineContainer("em", fragments);
   }
 
-  public static InlineContainerElement em(String... textContent) {
+  public static InlineContainerElement em(CharSequence... textContent) {
     return inlineContainer("em", textContent);
   }
 
@@ -593,7 +593,7 @@ public final class E {
     return blockContainer("fieldset", fragments);
   }
 
-  public static BlockContainerElement fieldset(String... textContent) {
+  public static BlockContainerElement fieldset(CharSequence... textContent) {
     return blockContainer("fieldset", textContent);
   }
 
@@ -609,7 +609,7 @@ public final class E {
     return blockContainer("figcaption", fragments);
   }
 
-  public static BlockContainerElement figcaption(String... textContent) {
+  public static BlockContainerElement figcaption(CharSequence... textContent) {
     return blockContainer("figcaption", textContent);
   }
 
@@ -625,7 +625,7 @@ public final class E {
     return blockContainer("figure", fragments);
   }
 
-  public static BlockContainerElement figure(String... textContent) {
+  public static BlockContainerElement figure(CharSequence... textContent) {
     return blockContainer("figure", textContent);
   }
 
@@ -641,7 +641,7 @@ public final class E {
     return blockContainer("footer", fragments);
   }
 
-  public static BlockContainerElement footer(String... textContent) {
+  public static BlockContainerElement footer(CharSequence... textContent) {
     return blockContainer("footer", textContent);
   }
 
@@ -657,7 +657,7 @@ public final class E {
     return blockContainer("form", fragments);
   }
 
-  public static BlockContainerElement form(String... textContent) {
+  public static BlockContainerElement form(CharSequence... textContent) {
     return blockContainer("form", textContent);
   }
 
@@ -673,7 +673,7 @@ public final class E {
     return blockContainer("h1", fragments);
   }
 
-  public static BlockContainerElement h1(String... textContent) {
+  public static BlockContainerElement h1(CharSequence... textContent) {
     return blockContainer("h1", textContent);
   }
 
@@ -689,7 +689,7 @@ public final class E {
     return blockContainer("h2", fragments);
   }
 
-  public static BlockContainerElement h2(String... textContent) {
+  public static BlockContainerElement h2(CharSequence... textContent) {
     return blockContainer("h2", textContent);
   }
 
@@ -705,7 +705,7 @@ public final class E {
     return blockContainer("h3", fragments);
   }
 
-  public static BlockContainerElement h3(String... textContent) {
+  public static BlockContainerElement h3(CharSequence... textContent) {
     return blockContainer("h3", textContent);
   }
 
@@ -721,7 +721,7 @@ public final class E {
     return blockContainer("h4", fragments);
   }
 
-  public static BlockContainerElement h4(String... textContent) {
+  public static BlockContainerElement h4(CharSequence... textContent) {
     return blockContainer("h4", textContent);
   }
 
@@ -737,7 +737,7 @@ public final class E {
     return blockContainer("h5", fragments);
   }
 
-  public static BlockContainerElement h5(String... textContent) {
+  public static BlockContainerElement h5(CharSequence... textContent) {
     return blockContainer("h5", textContent);
   }
 
@@ -753,7 +753,7 @@ public final class E {
     return blockContainer("h6", fragments);
   }
 
-  public static BlockContainerElement h6(String... textContent) {
+  public static BlockContainerElement h6(CharSequence... textContent) {
     return blockContainer("h6", textContent);
   }
 
@@ -769,7 +769,7 @@ public final class E {
     return blockContainer("head", fragments);
   }
 
-  public static BlockContainerElement head(String... textContent) {
+  public static BlockContainerElement head(CharSequence... textContent) {
     return blockContainer("head", textContent);
   }
 
@@ -785,7 +785,7 @@ public final class E {
     return blockContainer("header", fragments);
   }
 
-  public static BlockContainerElement header(String... textContent) {
+  public static BlockContainerElement header(CharSequence... textContent) {
     return blockContainer("header", textContent);
   }
 
@@ -801,7 +801,7 @@ public final class E {
     return blockContainer("hgroup", fragments);
   }
 
-  public static BlockContainerElement hgroup(String... textContent) {
+  public static BlockContainerElement hgroup(CharSequence... textContent) {
     return blockContainer("hgroup", textContent);
   }
 
@@ -825,7 +825,7 @@ public final class E {
     return blockContainer("html", fragments);
   }
 
-  public static BlockContainerElement html(String... textContent) {
+  public static BlockContainerElement html(CharSequence... textContent) {
     return blockContainer("html", textContent);
   }
 
@@ -841,7 +841,7 @@ public final class E {
     return inlineContainer("i", fragments);
   }
 
-  public static InlineContainerElement i(String... textContent) {
+  public static InlineContainerElement i(CharSequence... textContent) {
     return inlineContainer("i", textContent);
   }
 
@@ -857,7 +857,7 @@ public final class E {
     return inlineContainer("iframe", fragments);
   }
 
-  public static InlineContainerElement iframe(String... textContent) {
+  public static InlineContainerElement iframe(CharSequence... textContent) {
     return inlineContainer("iframe", textContent);
   }
 
@@ -889,7 +889,7 @@ public final class E {
     return inlineContainer("ins", fragments);
   }
 
-  public static InlineContainerElement ins(String... textContent) {
+  public static InlineContainerElement ins(CharSequence... textContent) {
     return inlineContainer("ins", textContent);
   }
 
@@ -905,7 +905,7 @@ public final class E {
     return inlineContainer("kbd", fragments);
   }
 
-  public static InlineContainerElement kbd(String... textContent) {
+  public static InlineContainerElement kbd(CharSequence... textContent) {
     return inlineContainer("kbd", textContent);
   }
 
@@ -921,7 +921,7 @@ public final class E {
     return inlineContainer("label", fragments);
   }
 
-  public static InlineContainerElement label(String... textContent) {
+  public static InlineContainerElement label(CharSequence... textContent) {
     return inlineContainer("label", textContent);
   }
 
@@ -937,7 +937,7 @@ public final class E {
     return blockContainer("legend", fragments);
   }
 
-  public static BlockContainerElement legend(String... textContent) {
+  public static BlockContainerElement legend(CharSequence... textContent) {
     return blockContainer("legend", textContent);
   }
 
@@ -953,7 +953,7 @@ public final class E {
     return blockContainer("li", fragments);
   }
 
-  public static BlockContainerElement li(String... textContent) {
+  public static BlockContainerElement li(CharSequence... textContent) {
     return blockContainer("li", textContent);
   }
 
@@ -977,7 +977,7 @@ public final class E {
     return blockContainer("main", fragments);
   }
 
-  public static BlockContainerElement main(String... textContent) {
+  public static BlockContainerElement main(CharSequence... textContent) {
     return blockContainer("main", textContent);
   }
 
@@ -993,7 +993,7 @@ public final class E {
     return inlineContainer("map", fragments);
   }
 
-  public static InlineContainerElement map(String... textContent) {
+  public static InlineContainerElement map(CharSequence... textContent) {
     return inlineContainer("map", textContent);
   }
 
@@ -1009,7 +1009,7 @@ public final class E {
     return inlineContainer("mark", fragments);
   }
 
-  public static InlineContainerElement mark(String... textContent) {
+  public static InlineContainerElement mark(CharSequence... textContent) {
     return inlineContainer("mark", textContent);
   }
 
@@ -1025,7 +1025,7 @@ public final class E {
     return inlineContainer("math", fragments);
   }
 
-  public static InlineContainerElement math(String... textContent) {
+  public static InlineContainerElement math(CharSequence... textContent) {
     return inlineContainer("math", textContent);
   }
 
@@ -1041,7 +1041,7 @@ public final class E {
     return blockContainer("menu", fragments);
   }
 
-  public static BlockContainerElement menu(String... textContent) {
+  public static BlockContainerElement menu(CharSequence... textContent) {
     return blockContainer("menu", textContent);
   }
 
@@ -1065,7 +1065,7 @@ public final class E {
     return inlineContainer("meter", fragments);
   }
 
-  public static InlineContainerElement meter(String... textContent) {
+  public static InlineContainerElement meter(CharSequence... textContent) {
     return inlineContainer("meter", textContent);
   }
 
@@ -1081,7 +1081,7 @@ public final class E {
     return blockContainer("nav", fragments);
   }
 
-  public static BlockContainerElement nav(String... textContent) {
+  public static BlockContainerElement nav(CharSequence... textContent) {
     return blockContainer("nav", textContent);
   }
 
@@ -1097,7 +1097,7 @@ public final class E {
     return inlineContainer("noscript", fragments);
   }
 
-  public static InlineContainerElement noscript(String... textContent) {
+  public static InlineContainerElement noscript(CharSequence... textContent) {
     return inlineContainer("noscript", textContent);
   }
 
@@ -1113,7 +1113,7 @@ public final class E {
     return inlineContainer("object", fragments);
   }
 
-  public static InlineContainerElement object(String... textContent) {
+  public static InlineContainerElement object(CharSequence... textContent) {
     return inlineContainer("object", textContent);
   }
 
@@ -1129,7 +1129,7 @@ public final class E {
     return blockContainer("ol", fragments);
   }
 
-  public static BlockContainerElement ol(String... textContent) {
+  public static BlockContainerElement ol(CharSequence... textContent) {
     return blockContainer("ol", textContent);
   }
 
@@ -1145,7 +1145,7 @@ public final class E {
     return blockContainer("optgroup", fragments);
   }
 
-  public static BlockContainerElement optgroup(String... textContent) {
+  public static BlockContainerElement optgroup(CharSequence... textContent) {
     return blockContainer("optgroup", textContent);
   }
 
@@ -1161,7 +1161,7 @@ public final class E {
     return blockContainer("option", fragments);
   }
 
-  public static BlockContainerElement option(String... textContent) {
+  public static BlockContainerElement option(CharSequence... textContent) {
     return blockContainer("option", textContent);
   }
 
@@ -1177,7 +1177,7 @@ public final class E {
     return inlineContainer("output", fragments);
   }
 
-  public static InlineContainerElement output(String... textContent) {
+  public static InlineContainerElement output(CharSequence... textContent) {
     return inlineContainer("output", textContent);
   }
 
@@ -1193,7 +1193,7 @@ public final class E {
     return blockContainer("p", fragments);
   }
 
-  public static BlockContainerElement p(String... textContent) {
+  public static BlockContainerElement p(CharSequence... textContent) {
     return blockContainer("p", textContent);
   }
 
@@ -1209,7 +1209,7 @@ public final class E {
     return inlineContainer("picture", fragments);
   }
 
-  public static InlineContainerElement picture(String... textContent) {
+  public static InlineContainerElement picture(CharSequence... textContent) {
     return inlineContainer("picture", textContent);
   }
 
@@ -1225,7 +1225,7 @@ public final class E {
     return blockContainer("pre", fragments);
   }
 
-  public static BlockContainerElement pre(String... textContent) {
+  public static BlockContainerElement pre(CharSequence... textContent) {
     return blockContainer("pre", textContent);
   }
 
@@ -1241,7 +1241,7 @@ public final class E {
     return inlineContainer("progress", fragments);
   }
 
-  public static InlineContainerElement progress(String... textContent) {
+  public static InlineContainerElement progress(CharSequence... textContent) {
     return inlineContainer("progress", textContent);
   }
 
@@ -1257,7 +1257,7 @@ public final class E {
     return inlineContainer("q", fragments);
   }
 
-  public static InlineContainerElement q(String... textContent) {
+  public static InlineContainerElement q(CharSequence... textContent) {
     return inlineContainer("q", textContent);
   }
 
@@ -1273,7 +1273,7 @@ public final class E {
     return blockContainer("rp", fragments);
   }
 
-  public static BlockContainerElement rp(String... textContent) {
+  public static BlockContainerElement rp(CharSequence... textContent) {
     return blockContainer("rp", textContent);
   }
 
@@ -1289,7 +1289,7 @@ public final class E {
     return blockContainer("rt", fragments);
   }
 
-  public static BlockContainerElement rt(String... textContent) {
+  public static BlockContainerElement rt(CharSequence... textContent) {
     return blockContainer("rt", textContent);
   }
 
@@ -1305,7 +1305,7 @@ public final class E {
     return inlineContainer("ruby", fragments);
   }
 
-  public static InlineContainerElement ruby(String... textContent) {
+  public static InlineContainerElement ruby(CharSequence... textContent) {
     return inlineContainer("ruby", textContent);
   }
 
@@ -1321,7 +1321,7 @@ public final class E {
     return inlineContainer("s", fragments);
   }
 
-  public static InlineContainerElement s(String... textContent) {
+  public static InlineContainerElement s(CharSequence... textContent) {
     return inlineContainer("s", textContent);
   }
 
@@ -1337,7 +1337,7 @@ public final class E {
     return inlineContainer("samp", fragments);
   }
 
-  public static InlineContainerElement samp(String... textContent) {
+  public static InlineContainerElement samp(CharSequence... textContent) {
     return inlineContainer("samp", textContent);
   }
 
@@ -1365,7 +1365,7 @@ public final class E {
     return blockContainer("search", fragments);
   }
 
-  public static BlockContainerElement search(String... textContent) {
+  public static BlockContainerElement search(CharSequence... textContent) {
     return blockContainer("search", textContent);
   }
 
@@ -1381,7 +1381,7 @@ public final class E {
     return blockContainer("section", fragments);
   }
 
-  public static BlockContainerElement section(String... textContent) {
+  public static BlockContainerElement section(CharSequence... textContent) {
     return blockContainer("section", textContent);
   }
 
@@ -1397,7 +1397,7 @@ public final class E {
     return inlineContainer("select", fragments);
   }
 
-  public static InlineContainerElement select(String... textContent) {
+  public static InlineContainerElement select(CharSequence... textContent) {
     return inlineContainer("select", textContent);
   }
 
@@ -1413,7 +1413,7 @@ public final class E {
     return inlineContainer("slot", fragments);
   }
 
-  public static InlineContainerElement slot(String... textContent) {
+  public static InlineContainerElement slot(CharSequence... textContent) {
     return inlineContainer("slot", textContent);
   }
 
@@ -1429,7 +1429,7 @@ public final class E {
     return inlineContainer("small", fragments);
   }
 
-  public static InlineContainerElement small(String... textContent) {
+  public static InlineContainerElement small(CharSequence... textContent) {
     return inlineContainer("small", textContent);
   }
 
@@ -1453,7 +1453,7 @@ public final class E {
     return inlineContainer("span", fragments);
   }
 
-  public static InlineContainerElement span(String... textContent) {
+  public static InlineContainerElement span(CharSequence... textContent) {
     return inlineContainer("span", textContent);
   }
 
@@ -1469,7 +1469,7 @@ public final class E {
     return inlineContainer("strong", fragments);
   }
 
-  public static InlineContainerElement strong(String... textContent) {
+  public static InlineContainerElement strong(CharSequence... textContent) {
     return inlineContainer("strong", textContent);
   }
 
@@ -1497,7 +1497,7 @@ public final class E {
     return inlineContainer("sub", fragments);
   }
 
-  public static InlineContainerElement sub(String... textContent) {
+  public static InlineContainerElement sub(CharSequence... textContent) {
     return inlineContainer("sub", textContent);
   }
 
@@ -1513,7 +1513,7 @@ public final class E {
     return blockContainer("summary", fragments);
   }
 
-  public static BlockContainerElement summary(String... textContent) {
+  public static BlockContainerElement summary(CharSequence... textContent) {
     return blockContainer("summary", textContent);
   }
 
@@ -1529,7 +1529,7 @@ public final class E {
     return inlineContainer("sup", fragments);
   }
 
-  public static InlineContainerElement sup(String... textContent) {
+  public static InlineContainerElement sup(CharSequence... textContent) {
     return inlineContainer("sup", textContent);
   }
 
@@ -1545,7 +1545,7 @@ public final class E {
     return inlineContainer("svg", fragments);
   }
 
-  public static InlineContainerElement svg(String... textContent) {
+  public static InlineContainerElement svg(CharSequence... textContent) {
     return inlineContainer("svg", textContent);
   }
 
@@ -1561,7 +1561,7 @@ public final class E {
     return blockContainer("table", fragments);
   }
 
-  public static BlockContainerElement table(String... textContent) {
+  public static BlockContainerElement table(CharSequence... textContent) {
     return blockContainer("table", textContent);
   }
 
@@ -1577,7 +1577,7 @@ public final class E {
     return blockContainer("tbody", fragments);
   }
 
-  public static BlockContainerElement tbody(String... textContent) {
+  public static BlockContainerElement tbody(CharSequence... textContent) {
     return blockContainer("tbody", textContent);
   }
 
@@ -1593,7 +1593,7 @@ public final class E {
     return blockContainer("td", fragments);
   }
 
-  public static BlockContainerElement td(String... textContent) {
+  public static BlockContainerElement td(CharSequence... textContent) {
     return blockContainer("td", textContent);
   }
 
@@ -1609,7 +1609,7 @@ public final class E {
     return inlineContainer("template", fragments);
   }
 
-  public static InlineContainerElement template(String... textContent) {
+  public static InlineContainerElement template(CharSequence... textContent) {
     return inlineContainer("template", textContent);
   }
 
@@ -1637,7 +1637,7 @@ public final class E {
     return blockContainer("tfoot", fragments);
   }
 
-  public static BlockContainerElement tfoot(String... textContent) {
+  public static BlockContainerElement tfoot(CharSequence... textContent) {
     return blockContainer("tfoot", textContent);
   }
 
@@ -1653,7 +1653,7 @@ public final class E {
     return blockContainer("th", fragments);
   }
 
-  public static BlockContainerElement th(String... textContent) {
+  public static BlockContainerElement th(CharSequence... textContent) {
     return blockContainer("th", textContent);
   }
 
@@ -1669,7 +1669,7 @@ public final class E {
     return blockContainer("thead", fragments);
   }
 
-  public static BlockContainerElement thead(String... textContent) {
+  public static BlockContainerElement thead(CharSequence... textContent) {
     return blockContainer("thead", textContent);
   }
 
@@ -1685,7 +1685,7 @@ public final class E {
     return inlineContainer("time", fragments);
   }
 
-  public static InlineContainerElement time(String... textContent) {
+  public static InlineContainerElement time(CharSequence... textContent) {
     return inlineContainer("time", textContent);
   }
 
@@ -1713,7 +1713,7 @@ public final class E {
     return blockContainer("tr", fragments);
   }
 
-  public static BlockContainerElement tr(String... textContent) {
+  public static BlockContainerElement tr(CharSequence... textContent) {
     return blockContainer("tr", textContent);
   }
 
@@ -1737,7 +1737,7 @@ public final class E {
     return inlineContainer("u", fragments);
   }
 
-  public static InlineContainerElement u(String... textContent) {
+  public static InlineContainerElement u(CharSequence... textContent) {
     return inlineContainer("u", textContent);
   }
 
@@ -1753,7 +1753,7 @@ public final class E {
     return blockContainer("ul", fragments);
   }
 
-  public static BlockContainerElement ul(String... textContent) {
+  public static BlockContainerElement ul(CharSequence... textContent) {
     return blockContainer("ul", textContent);
   }
 
@@ -1769,7 +1769,7 @@ public final class E {
     return inlineContainer("var", fragments);
   }
 
-  public static InlineContainerElement var(String... textContent) {
+  public static InlineContainerElement var(CharSequence... textContent) {
     return inlineContainer("var", textContent);
   }
 
@@ -1785,7 +1785,7 @@ public final class E {
     return inlineContainer("video", fragments);
   }
 
-  public static InlineContainerElement video(String... textContent) {
+  public static InlineContainerElement video(CharSequence... textContent) {
     return inlineContainer("video", textContent);
   }
 
