@@ -12,7 +12,7 @@ public class C {
         return class_(cs);
     }
     
-    // PROTOTYPE compile-time catch: a fragment as the first argument binds here, and the result type is not a fragment.
+    // Compile-time catch: a fragment as the first argument binds here, and the result type is not a fragment.
     @Deprecated(forRemoval = true)
     public static FragmentPassedAsText classAttr(luvx.Frag_I<?> fragment, CharSequence... more) { throw FragmentPassedAsText.error("classAttr(...)"); }
     @Deprecated(forRemoval = true)

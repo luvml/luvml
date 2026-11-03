@@ -157,6 +157,13 @@ public final class Frags<T extends Frag_I<?>> implements Frags_I<Frags<T>> {
         return frags();
     }
 
+    /** Conditional attribute: an attribute when true, nothing when false. Works in void elements too:
+     *  input(typeCheckbox(), if_(on, () -> checked())). */
+    @SuppressWarnings("unchecked")
+    public static Attr_I<?> if_(boolean condition, AttrSupplier attr){
+        return condition ? attr.get() : NoAttribute.INSTANCE;
+    }
+
     public static Frags_I optionalAttr(String attrType, Supplier<String> attrValue){
         String attrVal = null;
         if(attrValue!=null)

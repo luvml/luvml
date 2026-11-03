@@ -60,10 +60,10 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `kb.disabled()`, `line.and(cut, reading)`, classes instead of ids.
 - **Proposal: FIX** `attr(..)` and `Selector.and(..)`; TEACH "style by class, ids are for scripts".
 
-## Resolved (on the prototype branch `proto/charsequence-varargs`, not yet released)
+## Resolved in luvml 2.2 and luvs 2.1
 
 - **Strings and fragments cannot be mixed in one call.** Content takes strings and fragments mixed, and so does `frags(...)`. Any other `CharSequence` is refused at runtime with a message naming where it belongs.
-- **`checked(false)` / `selected(false)` rendered as present.** A false boolean attribute is now absent, and clears an earlier true one: `input(typeCheckbox(), checked(isAdmin))` just works.
+- **`checked(false)` / `selected(false)` rendered as present.** A false boolean attribute is now absent, and clears an earlier true one: `input(typeCheckbox(), checked(isAdmin))` just works. `if_(on, () -> checked())` also compiles inside `input(...)` now.
 - **`frags(a, b)` inferred a type the caller cannot see.** `frags(...)` returns `Frags<Frag_I<?>>`: `return frags(meta(..), link(..))` compiles, and `frags(list)` wraps any list of fragments.
 - **No `attr(name, value)`.** `A.attr(name, value)` exists (same as `C.strAttr`).
 - **`script` / `style` / `textarea` took attributes or content, not both.** They take both.

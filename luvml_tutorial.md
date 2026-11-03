@@ -9,13 +9,13 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvml</artifactId>
-	<version>2.1</version>
+	<version>2.2</version>
 </dependency>
 ```
 
 GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](../luvs/luvs_tutorial.md)** (type-safe CSS), **[luvue](../luvue/README.md)** (Vue templates).
 
-**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.1/luvml-2.1.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
+**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.2/luvml-2.2.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
 
 ## Looking things up: `jacli`
 
@@ -129,7 +129,7 @@ return head(
 
 ### Conditions
 
-`if_(condition, () -> fragment)` emits the fragment or nothing, and works for attributes as well as elements:
+`if_(condition, () -> fragment)` emits the fragment or nothing. It works for attributes as well as elements, also inside `input(...)`: `input(typeCheckbox(), if_(on, () -> checked()))`.
 
 ```java
 li(a(href(url), if_(current, () -> class_("on")), label))

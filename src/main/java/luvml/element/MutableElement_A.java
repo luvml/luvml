@@ -41,6 +41,7 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
         var value = attr.value();
         // A boolean attribute that is false (checked(false), selected(isAdmin) with isAdmin false) is absent in HTML:
         // never store it, and let it clear an earlier true one. 2.1 stored it as "" and rendered checked="".
+        if (attr instanceof luvml.NoAttribute) return;                     // if_(false, () -> attribute)
         if (attr instanceof luvml.BooleanAttribute b && !b.isPresent()) { attributes.remove(name); return; }
         if ("class".equals(name) && value != null && !value.isEmpty()) {
             var existing = attributes.get(name);

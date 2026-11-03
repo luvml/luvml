@@ -28,7 +28,7 @@ abstract sealed class RawTextElement_A<I extends RawTextElement_A<I>>
     @Override
     public I addContent(CharSequence... text) {
         for (var t : text) {
-            if (t instanceof Attr_I<?> a) { addAttributes(a); continue; }   // PROTOTYPE: attributes may lead the content
+            if (t instanceof Attr_I<?> a) { addAttributes(a); continue; }   // attributes may lead the content
             if (t instanceof luvx.Frag_I<?>) throw new IllegalArgumentException("<" + tagName() + "> holds raw text only, got " + t.getClass().getSimpleName());
             textContent.add(t.toString());
         }

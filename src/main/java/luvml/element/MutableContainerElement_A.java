@@ -109,7 +109,7 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     
     @Override
     public final I addContent(CharSequence... textContent) {
-        // PROTOTYPE: content is a mix of plain strings and fragments, and nothing else. Any other CharSequence
+        // content is a mix of plain strings and fragments, and nothing else. Any other CharSequence
         // (a luvs CssClass enum, CssRules, a StringBuilder) is refused: as a child it would silently print as text,
         // which is never what was meant (a class name belongs in class_(...)). null behaves as it did in 2.1.
         for (int i = 0; i < textContent.length; i++) {
