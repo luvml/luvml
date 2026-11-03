@@ -37,14 +37,23 @@ import static luvml.E.*;      // elements: div(), span(), p(), title(), text() .
 import static luvml.A.*;      // attributes: id(), class_(), href(), titleAttr() ...
 import static luvml.Frags.*;  // frags(), if_(), dynamicFrag()
 import static luvml.D.*;      // doctypes: html5()
+import luvx.Frag_I;           // the type your helper methods return: static Frag_I<?> header(..)
+
+// in a file that also builds CSS with luvs:
+import static luvs.P.*;       // properties: color(..), margin(..)
+import static luvs.V.*;       // values: px(..), rem(..), FLEX
+import luvs.*;                // CssClass, CssRules
 ```
+
+This block is complete: with it nothing needs qualifying.
 
 `luvml.T` holds the rare nodes: `raw(...)`, `comment(...)`, CDATA.
 
 ## Names: the whole rule set
 
 - **Elements keep their HTML name.** When an attribute has the same name as an element, the attribute gets `Attr`: `titleAttr`, `spanAttr`, `labelAttr`, `formAttr`, `styleAttr`. So `title("Page")` is always the `<title>` element and `button(titleAttr("Save"), "Save")` is the tooltip. `data(name, value)` is the `data-*` attribute; the rare `<data>` element is `data(value("8"), text("Eight"))`.
-- **Java keywords get `_`:** `class_`, `for_`. In an enum, `name(..)` clashes with `Enum.name()`, so write `name_(..)`.
+- **Java keywords get `_`:** `class_`, `for_`.
+- **Inside an enum, a few attributes are hidden by the enum's own methods** (`Enum.name()`, and a luvs `CssClass`'s pseudo-classes `checked()`, `disabled()`, `required()`, `placeholder()`). Use the `_` form there: `name_(..)`, `checked_(..)`, `disabled_()`, `required_()`, `placeholder_(..)`. The `_` forms work everywhere.
 - **`type` is spelled out:** `typeText()`, `typeEmail()`, `typeCheckbox()`, `typeSubmit()`, `typeTextCss()` ... (`jacli api --name type`).
 - **Obsolete presentational attributes** (`align`, `bgcolor`, `border`, `cellpadding`, `cellspacing`, `color`, `face`) are in `luvml.legacy.A`, for HTML email and similar. Plain `color(..)` and `border(..)` are therefore luvs CSS.
 - **With luvs imported too**, a CSS property whose name is also an HTML attribute has a `_` form: `width_`, `height_`, `content_`, `size_`, `translate_`. Plain `width("48")` is the `img` attribute.
@@ -64,7 +73,7 @@ div(id("main"), class_("card"),
 img(src("/logo.png"), alt("Logo"))        // void elements take attributes only
 ```
 
-Text is escaped at render time, so never pre-escape it. `text("...")` exists but is only needed where a fragment is required, e.g. inside `frags(...)`.
+Text is escaped at render time, so never pre-escape it.
 
 Anything else is refused when the tree is built, with a message saying where it belongs: a luvs `CssClass` goes in `class_(...)`, CSS goes in `style(...)` or `styleAttr(...)`, a `<title>` outside `<head>` should be `titleAttr(...)`. So every page must be rendered by at least one test.
 
@@ -89,18 +98,17 @@ div(
 ```java
 div(id("main"), class_("btn", "btn-primary"))   // several class names
 li(class_("item"), if_(current, () -> class_("on")))   // a second class_ adds: class="item on"
-input(typeCheckbox(), checked())
+input(typeCheckbox(), checked(isAdmin))         // boolean attributes: absent when false
 div(styleAttr("color: red"))                     // or styleAttr(luvs properties...)
 div(data("user-id", "123"))
 div(event("click", "handleClick()"))
 form(action("/login"), methodPost())
+a(href("/x"), attr("hx-get", "/y"))             // any attribute by name
 ```
-
-**Open bug in 2.1:** `checked(false)` (any boolean attribute with `false`) still renders as present. Until fixed, branch on the element: `on ? input(typeCheckbox(), checked()) : input(typeCheckbox())`. (`if_` does not compile inside `input`, which takes attributes only.)
 
 ## Fragments
 
-`frags(...)` is a group of fragments that flattens into its parent. Use it instead of `List<Frag_I<?>>`.
+`frags(...)` is a group of fragments that flattens into its parent, and mixes strings and fragments like element content. Use it instead of `List<Frag_I<?>>`; `frags(list)` wraps a list.
 
 ```java
 var items = frags(li("Apple"), li("Banana"));
@@ -109,8 +117,6 @@ var rows = frags();                                   // loops: ____() adds
 for (var u : users) rows.____(tr(td(u.name()), td(u.email())));
 table(thead(tr(th("Name"), th("Email"))), tbody(rows))
 ```
-
-`frags(x)` infers its type from `x`, so `var h = frags(meta(..)); h.____(title(..))` is rejected. Keep it in one call, or declare `Frags<Frag_I<?>> h = frags();`.
 
 **Do not transcribe `append(...)` into `____()` when migrating string-built HTML.** Build the tree in one expression and keep `____()` for loops:
 

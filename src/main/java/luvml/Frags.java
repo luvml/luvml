@@ -78,6 +78,20 @@ public final class Frags<T extends Frag_I<?>> implements Frags_I<Frags<T>> {
     }
     
     public final Frags<T> ____(String ... frags){return add(frags);}
+
+    /** Strings and fragments mixed. Any other CharSequence (a CssClass, CssRules, a StringBuilder) is refused. */
+    @SuppressWarnings("unchecked")
+    public final Frags<T> ____(CharSequence ... parts){
+        for (int i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            if (p == null || p instanceof String) fragments.add((T) text((String) p));
+            else if (p instanceof Frag_I<?> f) fragments.add((T) f);
+            else throw new IllegalArgumentException("frags(...) argument " + (i + 1) + " is a " + p.getClass().getSimpleName()
+                + " (" + p + "). Fragments take strings and fragments only"
+                + (p instanceof Enum<?> ? "; a CSS class goes in class_(...)." : "."));
+        }
+        return this;
+    }
     public final Frags<T> ____(Iterable<T> frags){return add(frags);}
     public final Frags<T> ____(T ... frags){return add(frags);}
 
@@ -91,25 +105,34 @@ public final class Frags<T extends Frag_I<?>> implements Frags_I<Frags<T>> {
         return new Frags<T>().add(fragments);
     }
     
-    public static <T extends Frag_I<?>> Frags<T> frags() {
+    // The frags(...) factories return Frags<Frag_I<?>> rather than inferring a type from the arguments: an inferred
+    // type was often an internal class (MutableVoidElement_A<...>), which made `return frags(meta(..), link(..))`
+    // fail with "not accessible", and pinned `var h = frags(meta(..))` so a later h.____(title(..)) was rejected.
+    // For a precisely typed collection use Frags.of(...).
+
+    public static Frags<Frag_I<?>> frags() {
         return new Frags<>();
     }
-    
-    /**
-     * Creates a typed fragment collection from multiple fragments.
-     */
-    @SafeVarargs
-    public static <T extends Frag_I<?>> Frags<T> frags(T... fragments) {
-        return new Frags<T>().add(fragments);
+
+    public static Frags<Frag_I<?>> frags(Frag_I<?>... fragments) {
+        return new Frags<Frag_I<?>>().add(fragments);
     }
-    
-    
-    public static <T extends Frag_I<?>> Frags<T> frags(Stream<T> fragments){
-        return new Frags().add(fragments);
+
+    /** Strings and fragments mixed, as in element content: frags("Signed in as ", strong(name)). */
+    public static Frags<Frag_I<?>> frags(CharSequence... parts) {
+        return new Frags<Frag_I<?>>().____(parts);
     }
-        
-    public static <T extends Frag_I<?>> Frags<T> frags(Iterable<T> fragments){
-        return new Frags().add(fragments);
+
+    public static Frags<Frag_I<?>> frags(Stream<? extends Frag_I> fragments){
+        var f = new Frags<Frag_I<?>>();
+        fragments.forEach(x -> f.fragments.add((Frag_I<?>) x));
+        return f;
+    }
+
+    public static Frags<Frag_I<?>> frags(Iterable<? extends Frag_I> fragments){
+        var f = new Frags<Frag_I<?>>();
+        for (var x : fragments) f.fragments.add((Frag_I<?>) x);
+        return f;
     }
     
     /**

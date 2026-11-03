@@ -83,7 +83,7 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     
     final I addFragment(Frag_I fragment){
         switch (fragment.fragType()) {
-            case Attr_T  a -> putAttribute(a.attr().name(), a.attr().value());
+            case Attr_T  a -> putAttribute(a.attr());
             case Node_T  n -> {
                 // title(...) is the <title> element; the tooltip attribute is titleAttr(...). Writing
                 // button(title("tip"), "Go") would otherwise put a stray <title> inside the button, silently.

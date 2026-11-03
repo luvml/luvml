@@ -47,12 +47,12 @@ public final class A {
     return stringAttribute("class", value);
   }
 
-  public static EnumAttribute contenteditableFalse() {
-    return enumAttribute("contenteditable", "false");
-  }
-
   public static EnumAttribute contenteditableTrue() {
     return enumAttribute("contenteditable", "true");
+  }
+
+  public static EnumAttribute contenteditableFalse() {
+    return enumAttribute("contenteditable", "false");
   }
 
   public static EnumAttribute contenteditablePlaintextOnly() {
@@ -67,12 +67,12 @@ public final class A {
     return enumAttribute("contenteditable", value);
   }
 
-  public static EnumAttribute dirAuto() {
-    return enumAttribute("dir", "auto");
-  }
-
   public static EnumAttribute dirRtl() {
     return enumAttribute("dir", "rtl");
+  }
+
+  public static EnumAttribute dirAuto() {
+    return enumAttribute("dir", "auto");
   }
 
   public static EnumAttribute dirLtr() {
@@ -131,12 +131,12 @@ public final class A {
     return stringAttribute("title", value);
   }
 
-  public static EnumAttribute translateYes() {
-    return enumAttribute("translate", "yes");
-  }
-
   public static EnumAttribute translateNo() {
     return enumAttribute("translate", "no");
+  }
+
+  public static EnumAttribute translateYes() {
+    return enumAttribute("translate", "yes");
   }
 
   public static EnumAttribute translate() {
@@ -167,12 +167,12 @@ public final class A {
     return booleanAttribute("aria-hidden", value);
   }
 
-  public static EnumAttribute ariaExpandedFalse() {
-    return enumAttribute("aria-expanded", "false");
-  }
-
   public static EnumAttribute ariaExpandedTrue() {
     return enumAttribute("aria-expanded", "true");
+  }
+
+  public static EnumAttribute ariaExpandedFalse() {
+    return enumAttribute("aria-expanded", "false");
   }
 
   public static EnumAttribute ariaExpandedUndefined() {
@@ -199,32 +199,32 @@ public final class A {
     return stringAttribute("action", value);
   }
 
-  public static EnumAttribute autocompleteEmail() {
-    return enumAttribute("autocomplete", "email");
-  }
-
-  public static EnumAttribute autocompleteName() {
-    return enumAttribute("autocomplete", "name");
-  }
-
-  public static EnumAttribute autocompleteNewPassword() {
-    return enumAttribute("autocomplete", "new-password");
-  }
-
-  public static EnumAttribute autocompleteUsername() {
-    return enumAttribute("autocomplete", "username");
-  }
-
-  public static EnumAttribute autocompleteOn() {
-    return enumAttribute("autocomplete", "on");
+  public static EnumAttribute autocompleteOff() {
+    return enumAttribute("autocomplete", "off");
   }
 
   public static EnumAttribute autocompleteCurrentPassword() {
     return enumAttribute("autocomplete", "current-password");
   }
 
-  public static EnumAttribute autocompleteOff() {
-    return enumAttribute("autocomplete", "off");
+  public static EnumAttribute autocompleteOn() {
+    return enumAttribute("autocomplete", "on");
+  }
+
+  public static EnumAttribute autocompleteUsername() {
+    return enumAttribute("autocomplete", "username");
+  }
+
+  public static EnumAttribute autocompleteNewPassword() {
+    return enumAttribute("autocomplete", "new-password");
+  }
+
+  public static EnumAttribute autocompleteName() {
+    return enumAttribute("autocomplete", "name");
+  }
+
+  public static EnumAttribute autocompleteEmail() {
+    return enumAttribute("autocomplete", "email");
   }
 
   public static EnumAttribute autocomplete() {
@@ -251,6 +251,14 @@ public final class A {
     return booleanAttribute("checked", value);
   }
 
+  public static BooleanAttribute checked_() {
+    return booleanAttribute("checked", true);
+  }
+
+  public static BooleanAttribute checked_(boolean value) {
+    return booleanAttribute("checked", value);
+  }
+
   public static BooleanAttribute disabled() {
     return booleanAttribute("disabled", true);
   }
@@ -259,12 +267,20 @@ public final class A {
     return booleanAttribute("disabled", value);
   }
 
-  public static EnumAttribute enctypeMultipartFormData() {
-    return enumAttribute("enctype", "multipart/form-data");
+  public static BooleanAttribute disabled_() {
+    return booleanAttribute("disabled", true);
+  }
+
+  public static BooleanAttribute disabled_(boolean value) {
+    return booleanAttribute("disabled", value);
   }
 
   public static EnumAttribute enctypeApplicationXWwwFormUrlencoded() {
     return enumAttribute("enctype", "application/x-www-form-urlencoded");
+  }
+
+  public static EnumAttribute enctypeMultipartFormData() {
+    return enumAttribute("enctype", "multipart/form-data");
   }
 
   public static EnumAttribute enctypeTextPlain() {
@@ -272,7 +288,7 @@ public final class A {
   }
 
   public static EnumAttribute enctype() {
-    return enumAttribute("enctype", "multipart/form-data");
+    return enumAttribute("enctype", "application/x-www-form-urlencoded");
   }
 
   public static EnumAttribute enctype(String value) {
@@ -295,12 +311,12 @@ public final class A {
     return stringAttribute("formaction", value);
   }
 
-  public static EnumAttribute formenctypeMultipartFormData() {
-    return enumAttribute("formenctype", "multipart/form-data");
-  }
-
   public static EnumAttribute formenctypeApplicationXWwwFormUrlencoded() {
     return enumAttribute("formenctype", "application/x-www-form-urlencoded");
+  }
+
+  public static EnumAttribute formenctypeMultipartFormData() {
+    return enumAttribute("formenctype", "multipart/form-data");
   }
 
   public static EnumAttribute formenctypeTextPlain() {
@@ -308,23 +324,23 @@ public final class A {
   }
 
   public static EnumAttribute formenctype() {
-    return enumAttribute("formenctype", "multipart/form-data");
+    return enumAttribute("formenctype", "application/x-www-form-urlencoded");
   }
 
   public static EnumAttribute formenctype(String value) {
     return enumAttribute("formenctype", value);
   }
 
-  public static EnumAttribute formmethodGet() {
-    return enumAttribute("formmethod", "get");
-  }
-
   public static EnumAttribute formmethodPost() {
     return enumAttribute("formmethod", "post");
   }
 
-  public static EnumAttribute formmethod() {
+  public static EnumAttribute formmethodGet() {
     return enumAttribute("formmethod", "get");
+  }
+
+  public static EnumAttribute formmethod() {
+    return enumAttribute("formmethod", "post");
   }
 
   public static EnumAttribute formmethod(String value) {
@@ -351,12 +367,12 @@ public final class A {
     return stringAttribute("maxlength", value);
   }
 
-  public static EnumAttribute methodGet() {
-    return enumAttribute("method", "get");
-  }
-
   public static EnumAttribute methodPost() {
     return enumAttribute("method", "post");
+  }
+
+  public static EnumAttribute methodGet() {
+    return enumAttribute("method", "get");
   }
 
   public static EnumAttribute method() {
@@ -407,6 +423,10 @@ public final class A {
     return stringAttribute("placeholder", value);
   }
 
+  public static HtmlAttribute placeholder_(String value) {
+    return stringAttribute("placeholder", value);
+  }
+
   public static BooleanAttribute readonly() {
     return booleanAttribute("readonly", true);
   }
@@ -420,6 +440,14 @@ public final class A {
   }
 
   public static BooleanAttribute required(boolean value) {
+    return booleanAttribute("required", value);
+  }
+
+  public static BooleanAttribute required_() {
+    return booleanAttribute("required", true);
+  }
+
+  public static BooleanAttribute required_(boolean value) {
     return booleanAttribute("required", value);
   }
 
@@ -439,16 +467,16 @@ public final class A {
     return stringAttribute("step", value);
   }
 
-  public static EnumAttribute targetParent() {
-    return enumAttribute("target", "_parent");
+  public static EnumAttribute targetBlank() {
+    return enumAttribute("target", "_blank");
   }
 
   public static EnumAttribute targetTop() {
     return enumAttribute("target", "_top");
   }
 
-  public static EnumAttribute targetBlank() {
-    return enumAttribute("target", "_blank");
+  public static EnumAttribute targetParent() {
+    return enumAttribute("target", "_parent");
   }
 
   public static EnumAttribute targetSelf() {
@@ -463,92 +491,92 @@ public final class A {
     return enumAttribute("target", value);
   }
 
-  public static EnumAttribute typeTime() {
-    return enumAttribute("type", "time");
-  }
-
-  public static EnumAttribute typeNumber() {
-    return enumAttribute("type", "number");
-  }
-
-  public static EnumAttribute typeSubmit() {
-    return enumAttribute("type", "submit");
-  }
-
-  public static EnumAttribute typeRadio() {
-    return enumAttribute("type", "radio");
-  }
-
-  public static EnumAttribute typeTel() {
-    return enumAttribute("type", "tel");
-  }
-
-  public static EnumAttribute typeUrl() {
-    return enumAttribute("type", "url");
-  }
-
-  public static EnumAttribute typePassword() {
-    return enumAttribute("type", "password");
-  }
-
-  public static EnumAttribute typeSearch() {
-    return enumAttribute("type", "search");
-  }
-
-  public static EnumAttribute typeCheckbox() {
-    return enumAttribute("type", "checkbox");
-  }
-
-  public static EnumAttribute typeDatetimeLocal() {
-    return enumAttribute("type", "datetime-local");
-  }
-
-  public static EnumAttribute typeText() {
-    return enumAttribute("type", "text");
-  }
-
-  public static EnumAttribute typeRange() {
-    return enumAttribute("type", "range");
-  }
-
-  public static EnumAttribute typeEmail() {
-    return enumAttribute("type", "email");
-  }
-
-  public static EnumAttribute typeImage() {
-    return enumAttribute("type", "image");
-  }
-
-  public static EnumAttribute typeHidden() {
-    return enumAttribute("type", "hidden");
-  }
-
-  public static EnumAttribute typeFile() {
-    return enumAttribute("type", "file");
-  }
-
-  public static EnumAttribute typeWeek() {
-    return enumAttribute("type", "week");
+  public static EnumAttribute typeMonth() {
+    return enumAttribute("type", "month");
   }
 
   public static EnumAttribute typeButton() {
     return enumAttribute("type", "button");
   }
 
-  public static EnumAttribute typeMonth() {
-    return enumAttribute("type", "month");
+  public static EnumAttribute typeWeek() {
+    return enumAttribute("type", "week");
   }
 
-  public static EnumAttribute typeColor() {
-    return enumAttribute("type", "color");
+  public static EnumAttribute typeFile() {
+    return enumAttribute("type", "file");
+  }
+
+  public static EnumAttribute typeHidden() {
+    return enumAttribute("type", "hidden");
+  }
+
+  public static EnumAttribute typeImage() {
+    return enumAttribute("type", "image");
+  }
+
+  public static EnumAttribute typeEmail() {
+    return enumAttribute("type", "email");
+  }
+
+  public static EnumAttribute typeRange() {
+    return enumAttribute("type", "range");
+  }
+
+  public static EnumAttribute typeText() {
+    return enumAttribute("type", "text");
+  }
+
+  public static EnumAttribute typeDatetimeLocal() {
+    return enumAttribute("type", "datetime-local");
+  }
+
+  public static EnumAttribute typeCheckbox() {
+    return enumAttribute("type", "checkbox");
+  }
+
+  public static EnumAttribute typeSearch() {
+    return enumAttribute("type", "search");
+  }
+
+  public static EnumAttribute typePassword() {
+    return enumAttribute("type", "password");
+  }
+
+  public static EnumAttribute typeUrl() {
+    return enumAttribute("type", "url");
+  }
+
+  public static EnumAttribute typeTel() {
+    return enumAttribute("type", "tel");
+  }
+
+  public static EnumAttribute typeRadio() {
+    return enumAttribute("type", "radio");
+  }
+
+  public static EnumAttribute typeSubmit() {
+    return enumAttribute("type", "submit");
+  }
+
+  public static EnumAttribute typeNumber() {
+    return enumAttribute("type", "number");
+  }
+
+  public static EnumAttribute typeTime() {
+    return enumAttribute("type", "time");
+  }
+
+  public static EnumAttribute typeReset() {
+    return enumAttribute("type", "reset");
   }
 
   public static EnumAttribute typeDate() {
     return enumAttribute("type", "date");
   }
 
-  public static EnumAttribute typeReset() {
-    return enumAttribute("type", "reset");
+  public static EnumAttribute typeColor() {
+    return enumAttribute("type", "color");
   }
 
   public static ScopedEnumAttribute typeForm(String value) {
@@ -579,12 +607,12 @@ public final class A {
     return booleanAttribute("controls", value);
   }
 
-  public static EnumAttribute crossoriginAnonymous() {
-    return enumAttribute("crossorigin", "anonymous");
-  }
-
   public static EnumAttribute crossoriginUseCredentials() {
     return enumAttribute("crossorigin", "use-credentials");
+  }
+
+  public static EnumAttribute crossoriginAnonymous() {
+    return enumAttribute("crossorigin", "anonymous");
   }
 
   public static EnumAttribute crossorigin() {
@@ -615,16 +643,16 @@ public final class A {
     return booleanAttribute("muted", value);
   }
 
-  public static EnumAttribute preloadNone() {
-    return enumAttribute("preload", "none");
+  public static EnumAttribute preloadAuto() {
+    return enumAttribute("preload", "auto");
   }
 
   public static EnumAttribute preloadMetadata() {
     return enumAttribute("preload", "metadata");
   }
 
-  public static EnumAttribute preloadAuto() {
-    return enumAttribute("preload", "auto");
+  public static EnumAttribute preloadNone() {
+    return enumAttribute("preload", "none");
   }
 
   public static EnumAttribute preload() {
@@ -667,32 +695,32 @@ public final class A {
     return stringAttribute("ping", value);
   }
 
-  public static EnumAttribute referrerpolicyNoReferrerWhenDowngrade() {
-    return enumAttribute("referrerpolicy", "no-referrer-when-downgrade");
-  }
-
-  public static EnumAttribute referrerpolicyStrictOriginWhenCrossOrigin() {
-    return enumAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  }
-
-  public static EnumAttribute referrerpolicyOriginWhenCrossOrigin() {
-    return enumAttribute("referrerpolicy", "origin-when-cross-origin");
-  }
-
-  public static EnumAttribute referrerpolicySameOrigin() {
-    return enumAttribute("referrerpolicy", "same-origin");
-  }
-
-  public static EnumAttribute referrerpolicyNoReferrer() {
-    return enumAttribute("referrerpolicy", "no-referrer");
+  public static EnumAttribute referrerpolicyUnsafeUrl() {
+    return enumAttribute("referrerpolicy", "unsafe-url");
   }
 
   public static EnumAttribute referrerpolicyStrictOrigin() {
     return enumAttribute("referrerpolicy", "strict-origin");
   }
 
-  public static EnumAttribute referrerpolicyUnsafeUrl() {
-    return enumAttribute("referrerpolicy", "unsafe-url");
+  public static EnumAttribute referrerpolicyNoReferrer() {
+    return enumAttribute("referrerpolicy", "no-referrer");
+  }
+
+  public static EnumAttribute referrerpolicySameOrigin() {
+    return enumAttribute("referrerpolicy", "same-origin");
+  }
+
+  public static EnumAttribute referrerpolicyOriginWhenCrossOrigin() {
+    return enumAttribute("referrerpolicy", "origin-when-cross-origin");
+  }
+
+  public static EnumAttribute referrerpolicyStrictOriginWhenCrossOrigin() {
+    return enumAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  }
+
+  public static EnumAttribute referrerpolicyNoReferrerWhenDowngrade() {
+    return enumAttribute("referrerpolicy", "no-referrer-when-downgrade");
   }
 
   public static EnumAttribute referrerpolicyOrigin() {
@@ -700,107 +728,107 @@ public final class A {
   }
 
   public static EnumAttribute referrerpolicy() {
-    return enumAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    return enumAttribute("referrerpolicy", "unsafe-url");
   }
 
   public static EnumAttribute referrerpolicy(String value) {
     return enumAttribute("referrerpolicy", value);
   }
 
-  public static EnumAttribute relExternal() {
-    return enumAttribute("rel", "external");
-  }
-
-  public static EnumAttribute relTag() {
-    return enumAttribute("rel", "tag");
-  }
-
-  public static EnumAttribute relPrefetch() {
-    return enumAttribute("rel", "prefetch");
-  }
-
-  public static EnumAttribute relOpener() {
-    return enumAttribute("rel", "opener");
-  }
-
-  public static EnumAttribute relNoreferrer() {
-    return enumAttribute("rel", "noreferrer");
-  }
-
-  public static EnumAttribute relSearch() {
-    return enumAttribute("rel", "search");
-  }
-
-  public static EnumAttribute relPrev() {
-    return enumAttribute("rel", "prev");
-  }
-
-  public static EnumAttribute relHelp() {
-    return enumAttribute("rel", "help");
-  }
-
-  public static EnumAttribute relNext() {
-    return enumAttribute("rel", "next");
-  }
-
-  public static EnumAttribute relLicense() {
-    return enumAttribute("rel", "license");
-  }
-
-  public static EnumAttribute relAlternate() {
-    return enumAttribute("rel", "alternate");
-  }
-
-  public static EnumAttribute relNofollow() {
-    return enumAttribute("rel", "nofollow");
-  }
-
-  public static EnumAttribute relBookmark() {
-    return enumAttribute("rel", "bookmark");
-  }
-
-  public static EnumAttribute relAuthor() {
-    return enumAttribute("rel", "author");
-  }
-
-  public static EnumAttribute relIcon() {
-    return enumAttribute("rel", "icon");
+  public static EnumAttribute relPreload() {
+    return enumAttribute("rel", "preload");
   }
 
   public static EnumAttribute relStylesheet() {
     return enumAttribute("rel", "stylesheet");
   }
 
-  public static EnumAttribute relPreload() {
-    return enumAttribute("rel", "preload");
+  public static EnumAttribute relIcon() {
+    return enumAttribute("rel", "icon");
   }
 
-  public static EnumAttribute relManifest() {
-    return enumAttribute("rel", "manifest");
+  public static EnumAttribute relAuthor() {
+    return enumAttribute("rel", "author");
   }
 
-  public static EnumAttribute relDnsPrefetch() {
-    return enumAttribute("rel", "dns-prefetch");
+  public static EnumAttribute relBookmark() {
+    return enumAttribute("rel", "bookmark");
   }
 
-  public static EnumAttribute relPrerender() {
-    return enumAttribute("rel", "prerender");
+  public static EnumAttribute relNofollow() {
+    return enumAttribute("rel", "nofollow");
   }
 
-  public static EnumAttribute relNoopener() {
-    return enumAttribute("rel", "noopener");
+  public static EnumAttribute relAlternate() {
+    return enumAttribute("rel", "alternate");
   }
 
-  public static EnumAttribute relPreconnect() {
-    return enumAttribute("rel", "preconnect");
+  public static EnumAttribute relLicense() {
+    return enumAttribute("rel", "license");
+  }
+
+  public static EnumAttribute relNext() {
+    return enumAttribute("rel", "next");
+  }
+
+  public static EnumAttribute relHelp() {
+    return enumAttribute("rel", "help");
+  }
+
+  public static EnumAttribute relPrev() {
+    return enumAttribute("rel", "prev");
+  }
+
+  public static EnumAttribute relSearch() {
+    return enumAttribute("rel", "search");
+  }
+
+  public static EnumAttribute relNoreferrer() {
+    return enumAttribute("rel", "noreferrer");
+  }
+
+  public static EnumAttribute relOpener() {
+    return enumAttribute("rel", "opener");
+  }
+
+  public static EnumAttribute relPrefetch() {
+    return enumAttribute("rel", "prefetch");
+  }
+
+  public static EnumAttribute relTag() {
+    return enumAttribute("rel", "tag");
+  }
+
+  public static EnumAttribute relExternal() {
+    return enumAttribute("rel", "external");
   }
 
   public static EnumAttribute relCanonical() {
     return enumAttribute("rel", "canonical");
   }
 
+  public static EnumAttribute relPreconnect() {
+    return enumAttribute("rel", "preconnect");
+  }
+
+  public static EnumAttribute relNoopener() {
+    return enumAttribute("rel", "noopener");
+  }
+
+  public static EnumAttribute relPrerender() {
+    return enumAttribute("rel", "prerender");
+  }
+
+  public static EnumAttribute relDnsPrefetch() {
+    return enumAttribute("rel", "dns-prefetch");
+  }
+
+  public static EnumAttribute relManifest() {
+    return enumAttribute("rel", "manifest");
+  }
+
   public static EnumAttribute rel() {
-    return enumAttribute("rel", "external");
+    return enumAttribute("rel", "preload");
   }
 
   public static EnumAttribute rel(String value) {
@@ -811,16 +839,16 @@ public final class A {
     return stringAttribute("sizes", value);
   }
 
-  public static EnumAttribute typeTextCss() {
-    return enumAttribute("type", "text/css");
+  public static EnumAttribute typeTextJavascript() {
+    return enumAttribute("type", "text/javascript");
   }
 
   public static EnumAttribute typeApplicationRssXml() {
     return enumAttribute("type", "application/rss+xml");
   }
 
-  public static EnumAttribute typeTextJavascript() {
-    return enumAttribute("type", "text/javascript");
+  public static EnumAttribute typeTextCss() {
+    return enumAttribute("type", "text/css");
   }
 
   public static EnumAttribute typeImageXIcon() {
@@ -843,16 +871,16 @@ public final class A {
     return stringAttribute("headers", value);
   }
 
-  public static EnumAttribute scopeCol() {
-    return enumAttribute("scope", "col");
+  public static EnumAttribute scopeRowgroup() {
+    return enumAttribute("scope", "rowgroup");
   }
 
   public static EnumAttribute scopeColgroup() {
     return enumAttribute("scope", "colgroup");
   }
 
-  public static EnumAttribute scopeRowgroup() {
-    return enumAttribute("scope", "rowgroup");
+  public static EnumAttribute scopeCol() {
+    return enumAttribute("scope", "col");
   }
 
   public static EnumAttribute scopeRow() {
@@ -860,7 +888,7 @@ public final class A {
   }
 
   public static EnumAttribute scope() {
-    return enumAttribute("scope", "col");
+    return enumAttribute("scope", "rowgroup");
   }
 
   public static EnumAttribute scope(String value) {
@@ -923,24 +951,24 @@ public final class A {
     return stringAttribute("coords", value);
   }
 
-  public static EnumAttribute shapeDefault() {
-    return enumAttribute("shape", "default");
-  }
-
-  public static EnumAttribute shapeCircle() {
-    return enumAttribute("shape", "circle");
+  public static EnumAttribute shapeRect() {
+    return enumAttribute("shape", "rect");
   }
 
   public static EnumAttribute shapePoly() {
     return enumAttribute("shape", "poly");
   }
 
-  public static EnumAttribute shapeRect() {
-    return enumAttribute("shape", "rect");
+  public static EnumAttribute shapeCircle() {
+    return enumAttribute("shape", "circle");
+  }
+
+  public static EnumAttribute shapeDefault() {
+    return enumAttribute("shape", "default");
   }
 
   public static EnumAttribute shape() {
-    return enumAttribute("shape", "default");
+    return enumAttribute("shape", "rect");
   }
 
   public static EnumAttribute shape(String value) {
@@ -951,16 +979,16 @@ public final class A {
     return stringAttribute("usemap", value);
   }
 
-  public static EnumAttribute wrapSoft() {
-    return enumAttribute("wrap", "soft");
-  }
-
   public static EnumAttribute wrapHard() {
     return enumAttribute("wrap", "hard");
   }
 
-  public static EnumAttribute wrap() {
+  public static EnumAttribute wrapSoft() {
     return enumAttribute("wrap", "soft");
+  }
+
+  public static EnumAttribute wrap() {
+    return enumAttribute("wrap", "hard");
   }
 
   public static EnumAttribute wrap(String value) {
@@ -987,20 +1015,20 @@ public final class A {
     return booleanAttribute("reversed", value);
   }
 
-  public static EnumAttribute kindChapters() {
-    return enumAttribute("kind", "chapters");
-  }
-
-  public static EnumAttribute kindSubtitles() {
-    return enumAttribute("kind", "subtitles");
+  public static EnumAttribute kindCaptions() {
+    return enumAttribute("kind", "captions");
   }
 
   public static EnumAttribute kindDescriptions() {
     return enumAttribute("kind", "descriptions");
   }
 
-  public static EnumAttribute kindCaptions() {
-    return enumAttribute("kind", "captions");
+  public static EnumAttribute kindSubtitles() {
+    return enumAttribute("kind", "subtitles");
+  }
+
+  public static EnumAttribute kindChapters() {
+    return enumAttribute("kind", "chapters");
   }
 
   public static EnumAttribute kindMetadata() {
@@ -1008,7 +1036,7 @@ public final class A {
   }
 
   public static EnumAttribute kind() {
-    return enumAttribute("kind", "chapters");
+    return enumAttribute("kind", "captions");
   }
 
   public static EnumAttribute kind(String value) {
@@ -1029,6 +1057,10 @@ public final class A {
 
   public static BooleanAttribute defaultAttr(boolean value) {
     return booleanAttribute("default", value);
+  }
+
+  public static HtmlAttribute attr(String name, String value) {
+    return stringAttribute(name, value);
   }
 
   public static HtmlAttribute class_(CharSequence... classNames) {
