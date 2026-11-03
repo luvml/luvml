@@ -12,8 +12,17 @@ public class C {
         return class_(cs);
     }
     
+    // PROTOTYPE compile-time catch: a fragment as the first argument binds here, and the result type is not a fragment.
+    @Deprecated(forRemoval = true)
+    public static FragmentPassedAsText classAttr(luvx.Frag_I<?> fragment, CharSequence... more) { throw FragmentPassedAsText.error("classAttr(...)"); }
+    @Deprecated(forRemoval = true)
+    public static FragmentPassedAsText class_(luvx.Frag_I<?> fragment, CharSequence... more) { throw FragmentPassedAsText.error("class_(...)"); }
+    @Deprecated(forRemoval = true)
+    public static FragmentPassedAsText styleAttr(luvx.Frag_I<?> fragment, CharSequence... more) { throw FragmentPassedAsText.error("styleAttr(...)"); }
+
     public static HtmlAttribute class_(CharSequence ... cs) {
         if(cs==null)return strAttr("class", "");
+        luvx.NameOnlyCharSeq.requireText(cs, "class_(...)");
         return spaceSeparatedAttrVals("class", 
             Stream.of(cs).map(__->__.toString()).toArray(String[]::new)
         );
@@ -37,6 +46,7 @@ public class C {
      * @param properties The CSS properties to apply inline.
      */
     public static HtmlAttribute styleAttr(CharSequence ... properties) {
+        luvx.NameOnlyCharSeq.requireText(properties, "styleAttr(...)");
         String styleValue = Arrays.stream(properties)
             .map(e->e.toString())
             .collect(Collectors.joining(" "));

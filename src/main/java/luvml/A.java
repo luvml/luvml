@@ -1057,6 +1057,16 @@ public final class A {
     return stringAttribute("face", value);
   }
 
+  // PROTOTYPE compile-time catch, see C.class_(Frag_I, ...).
+  @Deprecated(forRemoval = true)
+  public static FragmentPassedAsText class_(luvx.Frag_I<?> fragment, CharSequence... more) { return C.class_(fragment, more); }
+  @Deprecated(forRemoval = true)
+  public static FragmentPassedAsText classAttr(luvx.Frag_I<?> fragment, CharSequence... more) { return C.classAttr(fragment, more); }
+  @Deprecated(forRemoval = true)
+  public static FragmentPassedAsText style(luvx.Frag_I<?> fragment, CharSequence... more) { return C.styleAttr(fragment, more); }
+  @Deprecated(forRemoval = true)
+  public static FragmentPassedAsText styleAttr(luvx.Frag_I<?> fragment, CharSequence... more) { return C.styleAttr(fragment, more); }
+
   public static HtmlAttribute class_(CharSequence... classNames) {
     return C.class_(classNames);
   }

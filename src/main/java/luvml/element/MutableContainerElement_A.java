@@ -99,9 +99,16 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     
     @Override
     public final I addContent(CharSequence... textContent) {
-        for (var text : textContent) {
-            if (text instanceof Frag_I<?> f) addContent(f);   // PROTOTYPE: a fragment in the mixed list takes its own path
-            else children.add(new InlineText(text.toString()));
+        // PROTOTYPE: content is a mix of plain strings and fragments, and nothing else. Any other CharSequence
+        // (a luvs CssClass enum, CssRules, a StringBuilder) is refused: as a child it would silently print as text,
+        // which is never what was meant (a class name belongs in class_(...)). null behaves as it did in 2.1.
+        for (int i = 0; i < textContent.length; i++) {
+            var text = textContent[i];
+            if (text == null || text instanceof String) children.add(new InlineText((String) text));
+            else if (text instanceof Frag_I<?> f) addContent(f);
+            else throw new IllegalArgumentException("<" + tagName() + "> content argument " + (i + 1) + " is a "
+                + text.getClass().getSimpleName() + " (" + text + "). Content takes strings and fragments only;"
+                + (text instanceof Enum<?> ? " a CSS class goes in class_(...)." : " convert it with toString() if it is meant as text."));
         }
         return self();
     }
