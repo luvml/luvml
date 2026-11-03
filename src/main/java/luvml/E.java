@@ -65,7 +65,8 @@ public final class E {
     }
   }
 
-  public static InlineContainerElement inlineContainer(String tagName, CharSequence... textContent) {
+  public static InlineContainerElement inlineContainer(String tagName,
+      CharSequence... textContent) {
     return new InlineContainerElement(tagName).addContent(textContent);
   }
 

@@ -5,7 +5,9 @@ import static luvml.AttributeScope.*;
 import static luvml.AttributeType.*;
 
 import java.lang.CharSequence;
+import java.lang.Deprecated;
 import java.lang.String;
+import luvx.Frag_I;
 
 public final class A {
   private A() {
@@ -45,16 +47,16 @@ public final class A {
     return stringAttribute("class", value);
   }
 
-  public static EnumAttribute contenteditableTrue() {
-    return enumAttribute("contenteditable", "true");
-  }
-
   public static EnumAttribute contenteditableFalse() {
     return enumAttribute("contenteditable", "false");
   }
 
   public static EnumAttribute contenteditablePlaintextOnly() {
     return enumAttribute("contenteditable", "plaintext-only");
+  }
+
+  public static EnumAttribute contenteditableTrue() {
+    return enumAttribute("contenteditable", "true");
   }
 
   public static EnumAttribute contenteditable() {
@@ -65,16 +67,16 @@ public final class A {
     return enumAttribute("contenteditable", value);
   }
 
-  public static EnumAttribute dirAuto() {
-    return enumAttribute("dir", "auto");
-  }
-
   public static EnumAttribute dirLtr() {
     return enumAttribute("dir", "ltr");
   }
 
   public static EnumAttribute dirRtl() {
     return enumAttribute("dir", "rtl");
+  }
+
+  public static EnumAttribute dirAuto() {
+    return enumAttribute("dir", "auto");
   }
 
   public static EnumAttribute dir() {
@@ -165,16 +167,16 @@ public final class A {
     return booleanAttribute("aria-hidden", value);
   }
 
-  public static EnumAttribute ariaExpandedTrue() {
-    return enumAttribute("aria-expanded", "true");
-  }
-
   public static EnumAttribute ariaExpandedFalse() {
     return enumAttribute("aria-expanded", "false");
   }
 
   public static EnumAttribute ariaExpandedUndefined() {
     return enumAttribute("aria-expanded", "undefined");
+  }
+
+  public static EnumAttribute ariaExpandedTrue() {
+    return enumAttribute("aria-expanded", "true");
   }
 
   public static EnumAttribute ariaExpanded() {
@@ -437,10 +439,6 @@ public final class A {
     return stringAttribute("step", value);
   }
 
-  public static EnumAttribute targetTop() {
-    return enumAttribute("target", "_top");
-  }
-
   public static EnumAttribute targetParent() {
     return enumAttribute("target", "_parent");
   }
@@ -453,20 +451,16 @@ public final class A {
     return enumAttribute("target", "_blank");
   }
 
+  public static EnumAttribute targetTop() {
+    return enumAttribute("target", "_top");
+  }
+
   public static EnumAttribute target() {
     return enumAttribute("target", "_self");
   }
 
   public static EnumAttribute target(String value) {
     return enumAttribute("target", value);
-  }
-
-  public static EnumAttribute typeHidden() {
-    return enumAttribute("type", "hidden");
-  }
-
-  public static EnumAttribute typeImage() {
-    return enumAttribute("type", "image");
   }
 
   public static EnumAttribute typeEmail() {
@@ -547,6 +541,14 @@ public final class A {
 
   public static EnumAttribute typeFile() {
     return enumAttribute("type", "file");
+  }
+
+  public static EnumAttribute typeHidden() {
+    return enumAttribute("type", "hidden");
+  }
+
+  public static EnumAttribute typeImage() {
+    return enumAttribute("type", "image");
   }
 
   public static ScopedEnumAttribute typeForm(String value) {
@@ -665,14 +667,6 @@ public final class A {
     return stringAttribute("ping", value);
   }
 
-  public static EnumAttribute referrerpolicyNoReferrer() {
-    return enumAttribute("referrerpolicy", "no-referrer");
-  }
-
-  public static EnumAttribute referrerpolicySameOrigin() {
-    return enumAttribute("referrerpolicy", "same-origin");
-  }
-
   public static EnumAttribute referrerpolicyOriginWhenCrossOrigin() {
     return enumAttribute("referrerpolicy", "origin-when-cross-origin");
   }
@@ -697,40 +691,20 @@ public final class A {
     return enumAttribute("referrerpolicy", "strict-origin");
   }
 
-  public static EnumAttribute referrerpolicy() {
+  public static EnumAttribute referrerpolicyNoReferrer() {
     return enumAttribute("referrerpolicy", "no-referrer");
+  }
+
+  public static EnumAttribute referrerpolicySameOrigin() {
+    return enumAttribute("referrerpolicy", "same-origin");
+  }
+
+  public static EnumAttribute referrerpolicy() {
+    return enumAttribute("referrerpolicy", "origin-when-cross-origin");
   }
 
   public static EnumAttribute referrerpolicy(String value) {
     return enumAttribute("referrerpolicy", value);
-  }
-
-  public static EnumAttribute relAuthor() {
-    return enumAttribute("rel", "author");
-  }
-
-  public static EnumAttribute relBookmark() {
-    return enumAttribute("rel", "bookmark");
-  }
-
-  public static EnumAttribute relNofollow() {
-    return enumAttribute("rel", "nofollow");
-  }
-
-  public static EnumAttribute relAlternate() {
-    return enumAttribute("rel", "alternate");
-  }
-
-  public static EnumAttribute relLicense() {
-    return enumAttribute("rel", "license");
-  }
-
-  public static EnumAttribute relNext() {
-    return enumAttribute("rel", "next");
-  }
-
-  public static EnumAttribute relHelp() {
-    return enumAttribute("rel", "help");
   }
 
   public static EnumAttribute relPrev() {
@@ -797,8 +771,36 @@ public final class A {
     return enumAttribute("rel", "icon");
   }
 
-  public static EnumAttribute rel() {
+  public static EnumAttribute relAuthor() {
     return enumAttribute("rel", "author");
+  }
+
+  public static EnumAttribute relBookmark() {
+    return enumAttribute("rel", "bookmark");
+  }
+
+  public static EnumAttribute relNofollow() {
+    return enumAttribute("rel", "nofollow");
+  }
+
+  public static EnumAttribute relAlternate() {
+    return enumAttribute("rel", "alternate");
+  }
+
+  public static EnumAttribute relLicense() {
+    return enumAttribute("rel", "license");
+  }
+
+  public static EnumAttribute relNext() {
+    return enumAttribute("rel", "next");
+  }
+
+  public static EnumAttribute relHelp() {
+    return enumAttribute("rel", "help");
+  }
+
+  public static EnumAttribute rel() {
+    return enumAttribute("rel", "prev");
   }
 
   public static EnumAttribute rel(String value) {
@@ -1057,16 +1059,6 @@ public final class A {
     return stringAttribute("face", value);
   }
 
-  // PROTOTYPE compile-time catch, see C.class_(Frag_I, ...).
-  @Deprecated(forRemoval = true)
-  public static FragmentPassedAsText class_(luvx.Frag_I<?> fragment, CharSequence... more) { return C.class_(fragment, more); }
-  @Deprecated(forRemoval = true)
-  public static FragmentPassedAsText classAttr(luvx.Frag_I<?> fragment, CharSequence... more) { return C.classAttr(fragment, more); }
-  @Deprecated(forRemoval = true)
-  public static FragmentPassedAsText style(luvx.Frag_I<?> fragment, CharSequence... more) { return C.styleAttr(fragment, more); }
-  @Deprecated(forRemoval = true)
-  public static FragmentPassedAsText styleAttr(luvx.Frag_I<?> fragment, CharSequence... more) { return C.styleAttr(fragment, more); }
-
   public static HtmlAttribute class_(CharSequence... classNames) {
     return C.class_(classNames);
   }
@@ -1081,6 +1073,46 @@ public final class A {
 
   public static HtmlAttribute styleAttr(CharSequence... cssDeclarations) {
     return C.styleAttr(cssDeclarations);
+  }
+
+  /**
+   * Not text: a fragment cannot be a class name or a style. Exists so this mistake fails to compile.
+   */
+  @Deprecated(
+      forRemoval = true
+  )
+  public static FragmentPassedAsText class_(Frag_I<?> fragment, CharSequence... more) {
+    return C.class_(fragment, more);
+  }
+
+  /**
+   * Not text: a fragment cannot be a class name or a style. Exists so this mistake fails to compile.
+   */
+  @Deprecated(
+      forRemoval = true
+  )
+  public static FragmentPassedAsText classAttr(Frag_I<?> fragment, CharSequence... more) {
+    return C.classAttr(fragment, more);
+  }
+
+  /**
+   * Not text: a fragment cannot be a class name or a style. Exists so this mistake fails to compile.
+   */
+  @Deprecated(
+      forRemoval = true
+  )
+  public static FragmentPassedAsText style(Frag_I<?> fragment, CharSequence... more) {
+    return C.styleAttr(fragment, more);
+  }
+
+  /**
+   * Not text: a fragment cannot be a class name or a style. Exists so this mistake fails to compile.
+   */
+  @Deprecated(
+      forRemoval = true
+  )
+  public static FragmentPassedAsText styleAttr(Frag_I<?> fragment, CharSequence... more) {
+    return C.styleAttr(fragment, more);
   }
 
   public static HtmlAttribute data(String name, String value) {
