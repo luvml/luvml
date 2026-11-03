@@ -88,6 +88,7 @@ div(
 
 ```java
 div(id("main"), class_("btn", "btn-primary"))   // several class names
+li(class_("item"), if_(current, () -> class_("on")))   // a second class_ adds: class="item on"
 input(typeCheckbox(), checked())
 div(styleAttr("color: red"))                     // or styleAttr(luvs properties...)
 div(data("user-id", "123"))

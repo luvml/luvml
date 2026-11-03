@@ -33,10 +33,21 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
         return attributes.get(name);
     }
         
+    // Every attribute goes through here. class is the one attribute that holds several values, so a second
+    // class_(..) on the same element ADDS its names: div(class_("card"), if_(on, () -> class_("on"))) gives
+    // class="card on". Every other attribute keeps the last value given, as before.
+    final void putAttribute(String name, String value) {
+        if ("class".equals(name) && value != null && !value.isEmpty()) {
+            var existing = attributes.get(name);
+            if (existing != null && !existing.isEmpty()) value = existing + " " + value;
+        }
+        attributes.put(name, value);
+    }
+
     @Override
     public final I addAttributes(Attr_I<?>... attrs) {
         for (var attr : attrs) {
-            attributes.put(attr.name(), attr.value());
+            putAttribute(attr.name(), attr.value());
         }
         return self();
     }
@@ -44,7 +55,7 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
     @Override
     public final I addAttributes(Iterable<Attr_I<?>> attrs) {
         for (var attr : attrs) {
-            attributes.put(attr.name(), attr.value());
+            putAttribute(attr.name(), attr.value());
         }
         return self();
     }
