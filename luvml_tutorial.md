@@ -160,6 +160,31 @@ HtmlRenderer.toWriter(page, writer, RenderConfig.builder().htmlMode().build()); 
 - `T.raw(content)` skips escaping. It is unsafe with user input; use it only for trusted text where escaping was measured to cost.
 - Stream large pages rather than building one String. Benchmarks and the design history are in [luvml_performance.md](luvml_performance.md).
 
+## Listeners, and luvml in the browser
+
+Event functions are listeners, not text: `onclick(() -> count++)`, `oninput(e -> text = e.value())`, `onkeydown(e -> { if (e.key().equals("Enter")) send(); })`, and `on("fullscreenchange", () -> ...)` for any event without its own function. They go wherever attributes go, `input(...)` included. `e` is a `luvml.DomEvent`: `value()`, `checked()`, `key()`, `preventDefault()`, `raw()`.
+
+They are attributes with no markup (`luvx.Behavior_I`), so every string renderer leaves them out: `button(onclick(() -> save()), "Save")` renders `<button>Save</button>`. JavaScript text in an attribute is still `attr("onclick", "save()")`. Two more attributes without markup: `ref(r)` fills a `luvml.Ref` with the element after every render (`var box = new Ref<HTMLTextAreaElement>(); textarea(ref(box))`, then `box.get().getValue()`), and `domProp("indeterminate", true)` sets a DOM property that has no attribute (not `prop`: that is luvs' CSS escape hatch, `prop("-webkit-line-clamp", "3")`).
+
+In the browser, compiled to JavaScript with TeaVM, `luvtea` (artifact `luvtea-dom`, 2.6-SNAPSHOT) runs the page. State is plain fields; the view is a method that reads them:
+
+```java
+class Counter {
+    int count;
+    Frag_I<?> view() {
+        return div(p("Count: " + count), button(onclick(() -> count++), "+"));
+    }
+}
+var c = new Counter();
+var app = App.mount(document.getElementById("app"), c::view);
+```
+
+- After every handler the view is built again and the DOM is changed to match it. Every element that still matches is kept, so focus, caret and typed text survive. Write the view as plain Java: `"Count: " + count`, an ordinary `if` or `if_(...)`, a stream over a list.
+- After anything else that changes state (a timer, a promise, a message), call `app.redraw()`.
+- Give list items an `id` when they can move, so each keeps its element.
+- Mounted on HTML that a server rendered from the same view, it adopts the HTML and attaches the listeners.
+- A listener returned from a dynamic child (`dynamicFrag(() -> onclick(..))`) throws, because it cannot reach the element: put it on the element, where `if_(on, () -> onclick(..))` works.
+
 ## Keep JS and CSS out of Java strings
 
 Do not paste JavaScript or CSS into Java (and do not use text blocks for it). Put it in `src/main/resources/`, load it once, and hand it to `script(...)` / `style(...)`:

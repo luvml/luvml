@@ -152,6 +152,11 @@ public final class Frags<T extends Frag_I<?>> implements Frags_I<Frags<T>> {
      * a(href(u), if_(current, () -&gt; class_("sidebar_on")), text(s))
      * </pre>
      */
+    /** A child evaluated again on every render (and every morph in the browser). Same as {@link DynamicFrag#dynamicFrag}, here because the tutorial's import block names it. */
+    public static DynamicFrag dynamicFrag(Supplier<Frag_I> dynamicFrag) {
+        return DynamicFrag.dynamicFrag(dynamicFrag);
+    }
+
     public static Frags_I if_(boolean condition, Supplier<? extends Frag_I> frag){
         if(condition)return frags((Frag_I)frag.get());
         return frags();

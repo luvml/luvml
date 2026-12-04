@@ -60,6 +60,26 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `kb.disabled()`, `line.and(cut, reading)`, classes instead of ids.
 - **Proposal: FIX** `attr(..)` and `Selector.and(..)`; TEACH "style by class, ids are for scripts".
 
+### No `::highlight(name)` pseudo-element
+
+- **Expected:** `highlight("word").____(background_color(..))` for the CSS Custom Highlight API (`::highlight(word)`), like `before()` and `selection()`.
+- **Happened:** there is none; `PseudoElementMixin` has only the fixed pseudo-elements.
+- **Did:** `selector("::highlight(" + name + ")").____(...)`, with the name in a shared constant.
+- **Proposal: FIX:** `highlight(name)` on `Selector` (and a static one for the bare `::highlight(..)` rule), next to `selection()`.
+
+### `important(..)` takes no number
+
+- **Expected:** `z_index(important(2147483000))`, as `z_index(10)` takes a number.
+- **Happened:** `incompatible types: int cannot be converted to java.lang.CharSequence`.
+- **Did:** `z_index(important("2147483000"))`.
+- **Proposal: FIX:** `important(Number)` (or `importantly` on the property: `z_index(10).important()`).
+
+## Resolved in 2.6 (luvml, not yet released)
+
+- **`dynamicFrag(...)` was not in `Frags`, though the tutorial's import block lists it there.** `import static luvml.Frags.*` now brings it (it delegates to `DynamicFrag.dynamicFrag`, which still works).
+- **Event attributes had no functions in `A`.** `onclick(() -> ...)`, `oninput(e -> e.value())` and the other common events exist as listeners, plus `on(event, ...)`, `ref(...)` and `domProp(...)` (named so because luvs.P has `prop(..)` for CSS, and both are imported together); see "Listeners, and luvml in the browser" in the tutorial. JavaScript text stays `attr("onclick", "...")`.
+- **`spellcheck(false)`, `draggable(..)` and `ariaHidden()` wrote invalid HTML.** They were typed as boolean attributes, so false was left out (the browser default: spellchecking stays on) and true was written as `spellcheck="spellcheck"`, an invalid value that is also ignored (`aria-hidden="aria-hidden"` hid nothing from screen readers). They take `"true"`/`"false"`: `spellcheck(false)` gives `spellcheck="false"`, `ariaHidden()` gives `aria-hidden="true"`.
+
 ## Resolved in 2.5 (luvml and luvs)
 
 - **Strings and fragments cannot be mixed in one call.** Content takes strings and fragments mixed, and so does `frags(...)`. Any other `CharSequence` is refused at runtime with a message naming where it belongs.

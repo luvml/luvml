@@ -55,11 +55,11 @@ public record HtmlAttributeData(
         list.add(attribute("class", TOKEN_LIST, UNIVERSAL, categories(GLOBAL), "CSS class names"));
         list.add(enumAttribute("contenteditable", UNIVERSAL, categories(GLOBAL), "Whether content is editable", "true", "false", "plaintext-only"));
         list.add(enumAttribute("dir", UNIVERSAL, categories(GLOBAL), "Text directionality", "ltr", "rtl", "auto"));
-        list.add(attribute("draggable", BOOLEAN, UNIVERSAL, categories(GLOBAL), "Whether element is draggable"));
+        list.add(enumAttribute("draggable", UNIVERSAL, categories(GLOBAL), "Whether element is draggable (\"true\"/\"false\" in HTML, not a boolean attribute)", "true", "false"));
         list.add(attribute("hidden", BOOLEAN, UNIVERSAL, categories(GLOBAL), "Whether element is hidden"));
         list.add(attribute("id", STRING, UNIVERSAL, categories(GLOBAL), "Unique identifier"));
         list.add(attribute("lang", LANGUAGE, UNIVERSAL, categories(GLOBAL), "Language of element content"));
-        list.add(attribute("spellcheck", BOOLEAN, UNIVERSAL, categories(GLOBAL), "Whether to check spelling"));
+        list.add(enumAttribute("spellcheck", UNIVERSAL, categories(GLOBAL), "Whether to check spelling (\"true\"/\"false\" in HTML, not a boolean attribute)", "true", "false"));
         list.add(attribute("style", STRING, UNIVERSAL, categories(GLOBAL), "Inline CSS styles"));
         list.add(attribute("tabindex", NUMBER, UNIVERSAL, categories(GLOBAL), "Tab order for keyboard navigation"));
         list.add(attribute("title", STRING, UNIVERSAL, categories(GLOBAL), "Advisory information about element"));
@@ -75,12 +75,25 @@ public record HtmlAttributeData(
         list.add(attribute("onsubmit", SCRIPT, UNIVERSAL, categories(GLOBAL, EVENT), "Submit event handler"));
         list.add(attribute("onfocus", SCRIPT, UNIVERSAL, categories(GLOBAL, EVENT), "Focus event handler"));
         list.add(attribute("onblur", SCRIPT, UNIVERSAL, categories(GLOBAL, EVENT), "Blur event handler"));
+        // The rest of the common DOM events. In luvml they become listeners: onclick(() -> ...), oninput(e -> ...).
+        for (var e : new String[]{
+                "input", "beforeinput", "invalid", "reset", "select",
+                "dblclick", "mousedown", "mouseup", "mousemove", "mouseover", "mouseout", "mouseenter", "mouseleave", "contextmenu", "wheel",
+                "pointerdown", "pointerup", "pointermove", "pointerenter", "pointerleave", "pointercancel",
+                "touchstart", "touchend", "touchmove", "touchcancel",
+                "keydown", "keyup", "focusin", "focusout", "compositionstart", "compositionend",
+                "copy", "cut", "paste",
+                "drag", "dragstart", "dragend", "dragenter", "dragleave", "dragover", "drop",
+                "play", "pause", "ended", "timeupdate", "volumechange", "loadedmetadata", "canplay", "seeked", "ratechange",
+                "error", "abort", "scroll", "toggle", "animationend", "transitionend"}) {
+            list.add(attribute("on" + e, SCRIPT, UNIVERSAL, categories(GLOBAL, EVENT), "The " + e + " event"));
+        }
 
         // ARIA attributes (selection)
         list.add(attribute("aria-label", STRING, UNIVERSAL, categories(ACCESSIBILITY), "Accessible name for element"));
         list.add(attribute("aria-labelledby", TOKEN_LIST, UNIVERSAL, categories(ACCESSIBILITY), "IDs of elements that label this element"));
         list.add(attribute("aria-describedby", TOKEN_LIST, UNIVERSAL, categories(ACCESSIBILITY), "IDs of elements that describe this element"));
-        list.add(attribute("aria-hidden", BOOLEAN, UNIVERSAL, categories(ACCESSIBILITY), "Whether element is hidden from assistive technology"));
+        list.add(enumAttribute("aria-hidden", UNIVERSAL, categories(ACCESSIBILITY), "Whether element is hidden from assistive technology (\"true\"/\"false\", not a boolean attribute)", "true", "false"));
         list.add(enumAttribute("aria-expanded", UNIVERSAL, categories(ACCESSIBILITY), "Whether collapsible element is expanded", "true", "false", "undefined"));
 
         // Form attributes

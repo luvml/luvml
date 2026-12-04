@@ -9,6 +9,8 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
     
     final String tagName;
     final Map<String, String> attributes = new LinkedHashMap<>();
+    // Listeners, refs and DOM properties: attributes with no markup, kept apart so that no markup renderer sees them.
+    private List<Behavior_I<?>> behaviors = List.of();
     
     protected MutableElement_A(String tagName) {
         this.tagName = tagName;
@@ -29,6 +31,11 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
     }
     
     @Override
+    public final List<Behavior_I<?>> behaviors() {
+        return behaviors;
+    }
+
+    @Override
     public final String attr(String name) {
         return attributes.get(name);
     }
@@ -42,6 +49,14 @@ abstract class MutableElement_A<I extends MutableElement_A<I>> implements Mutabl
         // A boolean attribute that is false (checked(false), selected(isAdmin) with isAdmin false) is absent in HTML:
         // never store it, and let it clear an earlier true one. 2.1 stored it as "" and rendered checked="".
         if (attr instanceof luvml.NoAttribute) return;                     // if_(false, () -> attribute)
+        switch (attr.attrType()) {
+            case luvx.ftype.Behavior_T<?> b -> {                          // a listener, ref or prop: no markup, kept apart
+                if (behaviors.isEmpty()) behaviors = new ArrayList<>();
+                behaviors.add(b.behavior());
+                return;
+            }
+            case luvx.ftype.MarkupAttr_T<?> m -> { }
+        }
         if (attr instanceof luvml.BooleanAttribute b && !b.isPresent()) { attributes.remove(name); return; }
         if ("class".equals(name) && value != null && !value.isEmpty()) {
             var existing = attributes.get(name);

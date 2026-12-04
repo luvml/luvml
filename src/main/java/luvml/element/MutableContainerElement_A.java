@@ -58,7 +58,16 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
     private static void appendResolved(List<Node_I<?>> out, Frags_I<?> frags) {
         for (var fragment : frags.fragments()) {
             switch (((Frag_I) fragment).fragType()) {
-                case Attr_T a -> {} // attributes cannot appear as element content; ignore
+                case Attr_T a -> {
+                    // An attribute from a dynamic child cannot reach the element, which is already built. For a plain
+                    // attribute that stays silent, as before; a listener lost this way would be a button that does nothing.
+                    switch (a.attrType()) {
+                        case MarkupAttr_T m -> { }
+                        case Behavior_T b -> throw new IllegalStateException(b.behavior().name()
+                            + " was returned from a dynamic child (dynamicFrag or if_ with a fragment), where it cannot reach the element."
+                            + " Put it on the element itself: if_(cond, () -> onclick(...)) works there.");
+                    }
+                }
                 case Node_T n -> out.add(n.node());
                 case Frags_T f -> appendResolved(out, f.frags());
             }
@@ -89,7 +98,7 @@ public sealed abstract class MutableContainerElement_A<I extends MutableContaine
                 // button(title("tip"), "Go") would otherwise put a stray <title> inside the button, silently.
                 if (n.node() instanceof luvx.composable.HasTagName<?> t && "title".equals(t.tagName())
                         && !"head".equals(tagName()) && !"svg".equals(tagName())
-                        && luvml.HtmlElementData.ALL_ELEMENTS.containsKey(tagName())) {
+                        && luvml.HtmlElementNames.ALL.contains(tagName())) {
                     throw new IllegalArgumentException("<title> belongs in <head>, not in <" + tagName()
                         + ">. For a tooltip use titleAttr(...).");
                 }
