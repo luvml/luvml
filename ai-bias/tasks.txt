@@ -1,0 +1,50 @@
+01: <a href="/x" target="_blank" rel="noopener">Go</a>
+02: <input type="email" name="mail" required placeholder="you@x.org">
+03: <label for="mail">Email</label>
+04: <div class="card big" id="c1">x</div>
+05: <button type="submit" disabled>Save</button>
+06: <img src="/a.avif" alt="A" width="200" height="100">
+07: <td colspan="2">x</td>
+08: <div data-id="7">x</div>
+09: <span title="tip">?</span>
+10: <div style="color: red">x</div>
+11: <input type="checkbox" checked>
+12: <textarea rows="5" cols="40" maxlength="200"></textarea>
+13: <div aria-label="Close" aria-hidden="true">x</div>
+14: <p lang="fr" dir="rtl">x</p>
+15: <meta name="viewport" content="width=device-width">
+16: <link rel="stylesheet" href="/s.css">
+17: <form action="/save" method="post"><button>Go</button></form>
+18: <select name="v" multiple size="4"><option value="1" selected>One</option></select>
+19: <input type="number" min="0" max="10" step="1">
+20: <video src="/v.mp4" controls autoplay muted loop poster="/p.avif"></video>
+21: <script type="module" src="/app.js"></script>
+22: <script type="application/json" id="state">{"a":1}</script>
+23: <script src="/x.js" async></script>
+24: <script src="/y.js" defer></script>
+25: <iframe srcdoc="<p>Hi</p>" sandbox="allow-scripts" allow="fullscreen" allowfullscreen></iframe>
+26: <img src="/a.avif" alt="A" loading="lazy" decoding="async">
+27: <link rel="preload" href="/f.woff2" as="font" type="font/woff2" crossorigin>
+28: <meta property="og:title" content="Hello">
+29: <blockquote cite="https://x.org">Q</blockquote>
+30: <time datetime="2026-12-05">5 Dec</time>
+31: <div role="dialog" aria-modal="true" aria-labelledby="h">x</div>
+32: <input list="opts" inputmode="numeric" autocomplete="off">
+33: <button popovertarget="menu">Menu</button>
+34: <div id="menu" popover>Items</div>
+35: <video src="/v.mp4" playsinline controls></video>
+36: <details open><summary>More</summary>x</details>
+37: <ol type="a" start="3" reversed><li>x</li></ol>
+38: <style type="text/css">p{color:red}</style>
+39: <script src="/z.js" nonce="abc123" integrity="sha384-xyz" crossorigin="anonymous"></script>
+40: <template shadowrootmode="open"><slot name="x"></slot></template>
+41: <span slot="x">y</span>
+42: <input type="text" minlength="2" maxlength="20" pattern="[a-z]+">
+43: <a href="/f.pdf" download="f.pdf">PDF</a>
+44: <meter value="0.6" low="0.2" high="0.8" optimum="0.5">60%</meter>
+45: <div tabindex="0" contenteditable="true">x</div>
+46: <abbr title="HyperText">HTML</abbr>
+47: <input type="text" value="x" readonly>
+48: <div hidden>x</div>
+49: <object type="application/pdf" data="/f.pdf"></object>
+50: <source src="/v.webm" type="video/webm">

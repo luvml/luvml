@@ -11,6 +11,8 @@ This file is where coding agents (and people) record each place the API surprise
 
 When a fix ships, move the entry to "Resolved" with the version, and delete the workaround from the tutorials.
 
+**Measuring.** Guesses are measured, not imagined: `ai-bias/` holds 80 HTML snippets and a grader that compiles a model's answers against this build and compares the HTML. Run a small model several times on them, with and without the tutorial, before and after a change (`ai-bias/README.md`).
+
 ## Correctness (wrong output that compiles)
 
 ### A `CssVariable` passed as a value writes its bare name
@@ -19,6 +21,13 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Happened:** it emits `color: primary;`, invalid CSS that the browser drops. Only `primary.ref()` gives `var(--primary)`.
 - **Did:** `.ref()` everywhere.
 - **Proposal: FIX:** make the variable's text `var(--primary)`.
+
+### `blockquote(cite(url))`, `div(slot("x"))`, `th(abbr("Qty"))` build an element, silently
+
+- **Expected:** the `cite`, `slot`, `abbr` attribute. Every model run guessed it this way (2026-12-05, see "Measuring" below).
+- **Happened:** `<blockquote><cite>https://x.org</cite>Q</blockquote>`: the element of the same name, which is also valid HTML, so nothing fails. Same family as `title` (which throws outside `<head>`) and `style`.
+- **Did:** `citeAttr(..)`, `slotAttr(..)`, `abbrAttr(..)`, `dataAttr(..)`, the rule every element-named attribute follows.
+- **Proposal: TEACH:** the tutorial's name rules list all of them and warn about `cite` and `slot`. Measured: with that tutorial, no run made this mistake; without it, it is the only mistake left. A guard is not possible, because the element is legitimate in exactly these places.
 
 ### `p(style(...))` builds a stray `<style>` element
 
@@ -75,6 +84,12 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Proposal: FIX:** `important(Number)` (or `importantly` on the property: `z_index(10).important()`).
 
 ## Resolved in 2.6 (luvml, not yet released)
+
+- **About a third of HTML's attributes, and most of ARIA's, had no function.** `script(src(..), async())`, `img(loading("lazy"))`, `iframe(srcdoc(html))`, `time(datetime(..))`, `meta(property("og:title"), ..)`, `div(role("dialog"), ariaModal(true))` did not compile. The attribute table was a hand-picked subset: 54 of the 145 attributes in the HTML standard's index and 41 of the 46 in WAI-ARIA 1.2 were missing, plus `role`, `property` and `controlslist`. All are generated now, named the way a model guesses (the attribute's name in camelCase; `Attr` when an element has the same name; `switch_` for the keyword), and `StandardAttributeCoverageVerification` fails if one goes missing. `selectedcontent`, the one element the standard has and `E` lacked, was added too.
+- **No `type(String)`.** `script(type("module"))` did not compile. The generator treated `type` as a "conflicting" attribute and named its free-form setter after a scope (`typeForm(String)`, `typeLink(String)`, which nobody guesses), and the table knew `type` only for `<input>` and for links, not for `script`, `style`, `button`, `ol`, `source`, `object`. The tutorial then taught the gap ("`type` is spelled out"). `type(String)` takes any value now; the helpers (`typeEmail()` ...) stay.
+- **`ariaExpanded(true)` did not compile.** Every attribute that takes `"true"`/`"false"` among other values also takes a `boolean` now (`ariaExpanded`, `ariaCurrent`, `ariaPressed`, `contenteditable` ...).
+- **`aria_label(..)` did not compile.** One run in four writes hyphenated names in snake_case, as luvs does for CSS (`font_size`). Every hyphenated attribute has that spelling too (`aria_modal(true)`, `http_equiv(..)`, `accept_charset(..)`).
+- **`crossorigin()` wrote `crossorigin="anonymous"` and `popover()` would have written `popover="auto"`.** They write the bare attribute (`crossorigin=""`, `popover=""`), which HTML treats the same way and which is what a model means by them. An enum attribute added from now on gets a no-argument form only when HTML gives the bare attribute a meaning, never an arbitrary value (`ariaSort()` does not exist).
 
 - **`dynamicFrag(...)` was not in `Frags`, though the tutorial's import block lists it there.** `import static luvml.Frags.*` now brings it (it delegates to `DynamicFrag.dynamicFrag`, which still works).
 - **Event attributes had no functions in `A`.** `onclick(() -> ...)`, `oninput(e -> e.value())` and the other common events exist as listeners, plus `on(event, ...)`, `ref(...)` and `domProp(...)` (named so because luvs.P has `prop(..)` for CSS, and both are imported together); see "Listeners, and luvml in the browser" in the tutorial. JavaScript text stays `attr("onclick", "...")`.

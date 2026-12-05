@@ -1,0 +1,30 @@
+01: <button aria-expanded="false" aria-controls="m1" aria-haspopup="menu">Open</button>
+02: <div aria-live="polite" aria-atomic="true">Saved</div>
+03: <li aria-current="page"><a href="/">Home</a></li>
+04: <input aria-invalid="true" aria-describedby="err" aria-required="true">
+05: <div role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></div>
+06: <a href="/x" referrerpolicy="no-referrer" hreflang="fr">x</a>
+07: <img src="/a.avif" alt="A" fetchpriority="high" srcset="/a2.avif 2x">
+08: <link rel="preload" href="/h.avif" as="image" imagesrcset="/h1.avif 1x, /h2.avif 2x">
+09: <input enterkeyhint="send" autocapitalize="off" spellcheck="false">
+10: <q cite="/src">quoted</q>
+11: <ins datetime="2026-12-01" cite="/why">new</ins>
+12: <th scope="col" abbr="Qty">Quantity</th>
+13: <dialog open closedby="any">Hi</dialog>
+14: <button command="show-modal" commandfor="dlg">Open</button>
+15: <button popovertarget="tip" popovertargetaction="show">?</button>
+16: <script type="importmap">{}</script>
+17: <script src="/old.js" nomodule></script>
+18: <div inert>x</div>
+19: <input type="checkbox" switch>
+20: <meta property="og:image" content="/i.avif">
+21: <video src="/v.mp4" controlslist="nodownload" controls></video>
+22: <iframe src="/e" loading="lazy" allow="autoplay" referrerpolicy="origin"></iframe>
+23: <div slot="footer">f</div>
+24: <link rel="stylesheet" href="/s.css" blocking="render">
+25: <template shadowrootmode="open" shadowrootdelegatesfocus></template>
+26: <td headers="h1" rowspan="2">x</td>
+27: <div translate="no" dir="auto">x</div>
+28: <span is="fancy-span">x</span>
+29: <output for="a b" name="sum">3</output>
+30: <ul role="listbox" aria-orientation="vertical" aria-multiselectable="true"></ul>

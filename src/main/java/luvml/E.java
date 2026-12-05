@@ -1406,6 +1406,22 @@ public final class E {
     return inlineContainer("select");
   }
 
+  public static InlineContainerElement selectedcontent(Frag_I<?>... fragments) {
+    return inlineContainer("selectedcontent", fragments);
+  }
+
+  public static InlineContainerElement selectedcontent(Iterable<Frag_I<?>> fragments) {
+    return inlineContainer("selectedcontent", fragments);
+  }
+
+  public static InlineContainerElement selectedcontent(CharSequence... textContent) {
+    return inlineContainer("selectedcontent", textContent);
+  }
+
+  public static InlineContainerElement selectedcontent() {
+    return inlineContainer("selectedcontent");
+  }
+
   public static InlineContainerElement slot(Frag_I<?>... fragments) {
     return inlineContainer("slot", fragments);
   }

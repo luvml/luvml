@@ -196,6 +196,9 @@ public record HtmlAttributeData(
         list.add(attribute("label", STRING, SPECIFIC_ELEMENTS, categories(null), "User-readable title for text track"));
         list.add(attribute("default", BOOLEAN, SPECIFIC_ELEMENTS, categories(null), "Whether track should be enabled by default"));
 
+        // The rest of the HTML standard and WAI-ARIA 1.2
+        StandardAttributeRows.addTo(list);
+
         // Deprecated attributes (common ones still encountered)
         list.add(attribute("align", STRING, SPECIFIC_ELEMENTS, categories(DEPRECATED), "Alignment (deprecated, use CSS)"));
         list.add(attribute("bgcolor", COLOR, SPECIFIC_ELEMENTS, categories(DEPRECATED), "Background color (deprecated, use CSS)"));

@@ -122,6 +122,7 @@ public record HtmlElementData(
         map.put("search",element("search", BLOCK, CONTAINER, categories(FLOW), contexts(FLOW_CTX), "Search"));
         map.put("section",element("section", BLOCK, CONTAINER, categories(FLOW, SECTIONING), contexts(FLOW_CTX), "Document section"));
         map.put("select",element("select", INLINE_BLOCK, CONTAINER, categories(PHRASING, INTERACTIVE, FORM_ASSOCIATED, FLOW), contexts(PHRASING_CTX), "Select control"));
+        map.put("selectedcontent",element("selectedcontent", INLINE, CONTAINER, categories(PHRASING, FLOW), contexts(PHRASING_CTX), "Copy of the chosen option, inside a customizable select"));
         map.put("slot",element("slot", INLINE, CONTAINER, categories(PHRASING, FLOW, TRANSPARENT), contexts(PHRASING_CTX), "Shadow DOM slot"));
         map.put("small",element("small", INLINE, CONTAINER, categories(PHRASING, FLOW), contexts(PHRASING_CTX), "Small text"));
         map.put("source",element("source", NONE, VOID, categories(), contexts(PICTURE_CTX, AUDIO_CTX, VIDEO_CTX), "Media source"));
