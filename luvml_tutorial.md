@@ -9,13 +9,13 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvml</artifactId>
-	<version>2.5</version>
+	<version>2.6</version>
 </dependency>
 ```
 
 GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](../luvs/luvs_tutorial.md)** (type-safe CSS), **[luvue](../luvue/README.md)** (Vue templates).
 
-**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.5/luvml-2.5.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
+**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.6/luvml-2.6.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
 
 ## Looking things up: `jacli`
 
@@ -167,7 +167,7 @@ Event functions are listeners, not text: `onclick(() -> count++)`, `oninput(e ->
 
 They are attributes with no markup (`luvx.Behavior_I`), so every string renderer leaves them out: `button(onclick(() -> save()), "Save")` renders `<button>Save</button>`. JavaScript text in an attribute is still `attr("onclick", "save()")`. Two more attributes without markup: `ref(r)` fills a `luvml.Ref` with the element after every render (`var box = new Ref<HTMLTextAreaElement>(); textarea(ref(box))`, then `box.get().getValue()`), and `domProp("indeterminate", true)` sets a DOM property that has no attribute (not `prop`: that is luvs' CSS escape hatch, `prop("-webkit-line-clamp", "3")`).
 
-In the browser, compiled to JavaScript with TeaVM, `luvtea` (artifact `luvtea-dom`, 2.6-SNAPSHOT) runs the page. State is plain fields; the view is a method that reads them:
+In the browser, compiled to JavaScript with TeaVM, `luvtea` (artifact `luvtea-dom`, 2.6) runs the page. State is plain fields; the view is a method that reads them:
 
 ```java
 class Counter {

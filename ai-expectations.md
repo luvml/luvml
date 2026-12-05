@@ -83,7 +83,7 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `z_index(important("2147483000"))`.
 - **Proposal: FIX:** `important(Number)` (or `importantly` on the property: `z_index(10).important()`).
 
-## Resolved in 2.6 (luvml, not yet released)
+## Resolved in 2.6
 
 - **About a third of HTML's attributes, and most of ARIA's, had no function.** `script(src(..), async())`, `img(loading("lazy"))`, `iframe(srcdoc(html))`, `time(datetime(..))`, `meta(property("og:title"), ..)`, `div(role("dialog"), ariaModal(true))` did not compile. The attribute table was a hand-picked subset: 54 of the 145 attributes in the HTML standard's index and 41 of the 46 in WAI-ARIA 1.2 were missing, plus `role`, `property` and `controlslist`. All are generated now, named the way a model guesses (the attribute's name in camelCase; `Attr` when an element has the same name; `switch_` for the keyword), and `StandardAttributeCoverageVerification` fails if one goes missing. `selectedcontent`, the one element the standard has and `E` lacked, was added too.
 - **No `type(String)`.** `script(type("module"))` did not compile. The generator treated `type` as a "conflicting" attribute and named its free-form setter after a scope (`typeForm(String)`, `typeLink(String)`, which nobody guesses), and the table knew `type` only for `<input>` and for links, not for `script`, `style`, `button`, `ol`, `source`, `object`. The tutorial then taught the gap ("`type` is spelled out"). `type(String)` takes any value now; the helpers (`typeEmail()` ...) stay.
