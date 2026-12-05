@@ -1970,6 +1970,13 @@ public final class A {
   }
 
   /**
+   * The type attribute with any value: {@code script(type("module"))}, {@code script(type("application/json"), json)}.
+   */
+  public static HtmlAttribute type(String value) {
+    return stringAttribute("type", value);
+  }
+
+  /**
    * A listener for any event by name, for one without its own function: {@code on("fullscreenchange", () -> ...)}.
    */
   public static Listener on(String event, Runnable handler) {
