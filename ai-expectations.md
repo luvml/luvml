@@ -15,13 +15,6 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 
 ## Correctness (wrong output that compiles)
 
-### `.btn-primary` written as `btn_primary` gives `.btn_primary`
-
-- **Expected:** a constant `btn_primary` of a `CssClass` enum for the class `.btn-primary`, as a `CssVariable` constant `main_color` is `--main-color`. Every run guessed it so (2026-12-06, luvs `ai-bias/`).
-- **Happened:** `.btn_primary`, silently: a class is named exactly as its constant.
-- **Did:** the same constant in the HTML (`class_(btn_primary)`), so both sides say `btn_primary`; `selector(".btn-primary")` where the name must match CSS or scripts written elsewhere.
-- **Proposal: TEACH.** Turning `_` into `-` would rename every existing class with an underscore, in the CSS and the HTML alike, and break `block__element` names; the tutorial says it in bold.
-
 ### `blockquote(cite(url))`, `div(slot("x"))`, `th(abbr("Qty"))` build an element, silently
 
 - **Expected:** the `cite`, `slot`, `abbr` attribute. Every model run guessed it this way (2026-12-05, see "Measuring" below).
@@ -64,9 +57,9 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `placeholder_("...")` (the `_` forms added for the CssClass-enum case cover this too).
 - **Proposal: TEACH.**
 
-## Resolved in luvs 2.6
+## Resolved in luvs 2.6 (with luvml 2.7)
 
-Measured with luvs' `ai-bias/` (Claude Haiku, 2026-12-06, two runs per prompt): the same answers graded against 2.5 and 2.6 went from 14 and 10 of 50 to 44 and 43 without the tutorial, from 36 and 36 to 48 and 50 with it; held out, 5 and 4 of 30 to 28 and 28, 18 and 15 to 29 and 29.
+Measured with luvs' `ai-bias/` (Claude Haiku, 2026-12-06, two runs per prompt): the same answers graded against 2.5 and 2.6 went from 14 and 10 of 50 to 44 and 43 without the tutorial, from 36 and 36 to 48 and 50 with it; held out, 5 and 4 of 30 to 29 and 29, 18 and 15 to 30 and 30. Fresh runs written for 2.6: 39 and 43 of 50 without the tutorial, 50 and 50 with it; held out 26 and 28, 30 and 30.
 
 - **Wrong CSS that compiled.** `font_weight(600)` wrote `font-weight: 6` (the hundreds digit): it writes the number now. `transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE)` paired its arguments and wrote `background-color 0.2s, ease transform, 0.2s ease`: a new transition starts at each property after a duration or timing function. A `CssVariable` passed as a value wrote its bare name (`color(primary)` was `color: primary`): it writes `var(--primary)`, as `.ref()` does. `content_("")` wrote `content: ;` and `content_("→")` an unquoted `→`: plain text is quoted, keywords and functions stay.
 - **Keywords under their CSS names.** `WRAP`, `NOWRAP`, `ITALIC`, `COVER`, `CONTAIN`, `TABLE`, `BALANCE`, `MONOSPACE`, `TABULAR_NUMS`, `INFINITE`, `FORWARDS`, `ODD` did not exist (some only as `FW_WRAP`, `FS_ITALIC`, `OF_COVER`), while `NONE` and `SPACE_BETWEEN` had no prefix and the tutorial taught `JC_CENTER`, so models also wrote `JC_SPACE_BETWEEN` and `OV_HIDDEN`. Every value-enum constant is in `V` under its plain name, the prefixed families are complete, and about 165 keywords of everyday properties are constants (`css-keywords.txt` in luvs' tests lists them, and a test fails if one goes missing). This also answers "typed values for some properties and not others": a constant is checked by the compiler whatever the property takes.
@@ -77,6 +70,7 @@ Measured with luvs' `ai-bias/` (Claude Haiku, 2026-12-06, two runs per prompt): 
 - **Every property.** `font_variant_numeric` was one of 332 CSS properties without a function. Every property of the W3C list at REC, CR, CRD or WD status has one now, plus the shipped editor's-draft ones (`zoom`, `field-sizing`); a test checks the list.
 - **Selectors.** `focus_visible()`/`focusVisible()`, `focusWithin()`, `visited()`, `nthChild(2)`, `has(..)`, `where(..)`, `backdrop()`, `highlight(name)` (and a bare `highlight("word")` in `CssRules`), every hyphenated pseudo-class also in snake_case, `attr_starts_with(..)`, `h1.or(h2, h3)` and `group(..)`; on tags and selectors `attr(..)`, `and(..)` (`line.hover().and(cut)`), `target()`, `marker()`, `is(..)`.
 - **Media queries.** `media(max_width(px(600)), ..)` (a declaration is the feature), `min_width(..).and(max_width(..))`, `prefers_reduced_motion()`, `prefers_color_scheme(DARK)`, `REDUCE`.
+- **`.btn-primary` written as `btn_primary` gave `.btn_primary`, silently.** Every run guessed it so, as a `CssVariable` constant `main_color` is `--main-color`. A `_` in a class constant is a `-` now (`btn_primary` is `.btn-primary`), and a double `__` stays (`card__title`, a BEM element). It needs luvml 2.7 too: `class_(..)` wrote an enum with `toString()`, its bare name, and now writes the CharSequence's text, so the HTML says `btn-primary` as the CSS does. With it the tutorial runs answer all 30 held-out snippets.
 
 ## Resolved in 2.6
 

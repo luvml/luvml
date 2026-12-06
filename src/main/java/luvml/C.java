@@ -24,9 +24,14 @@ public class C {
     public static HtmlAttribute class_(CharSequence ... cs) {
         if(cs==null)return strAttr("class", "");
         luvx.NameOnlyCharSeq.requireText(cs, "class_(...)");
-        return spaceSeparatedAttrVals("class", 
-            Stream.of(cs).map(__->__.toString()).toArray(String[]::new)
+        return spaceSeparatedAttrVals("class",
+            Stream.of(cs).map(C::text).toArray(String[]::new)
         );
+    }
+
+    /** The characters of a CharSequence: an enum that is one (a luvs CssClass) has toString() as its bare name, so its text is read instead. */
+    static String text(CharSequence cs) {
+        return cs instanceof luvx.DelegatedCharSeq d ? d.delegatedCharSeqVal() : cs.toString();
     }
     
     public static HtmlAttribute spaceSeparatedAttrVals(String attrName, String ... vals){
@@ -54,7 +59,7 @@ public class C {
     public static HtmlAttribute styleAttr(CharSequence ... properties) {
         luvx.NameOnlyCharSeq.requireText(properties, "styleAttr(...)");
         String styleValue = Arrays.stream(properties)
-            .map(e->e.toString())
+            .map(C::text)
             .collect(Collectors.joining(" "));
         return new HtmlAttribute("style", styleValue);
     }
