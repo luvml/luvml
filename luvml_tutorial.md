@@ -9,7 +9,7 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvml</artifactId>
-	<version>2.6</version>
+	<version>2.7</version>
 </dependency>
 ```
 
