@@ -2,10 +2,7 @@ package luvml;
 
 import luvml.element.BlockRawTextElement;
 
-import java.util.Arrays;
 import java.util.LinkedHashSet;
-import java.util.stream.Collectors;
-import static java.util.stream.Collectors.joining;
 import java.util.stream.Stream;
 
 public class C {
@@ -58,10 +55,9 @@ public class C {
      */
     public static HtmlAttribute styleAttr(CharSequence ... properties) {
         luvx.NameOnlyCharSeq.requireText(properties, "styleAttr(...)");
-        String styleValue = Arrays.stream(properties)
-            .map(C::text)
-            .collect(Collectors.joining(" "));
-        return new HtmlAttribute("style", styleValue);
+        var styleValue = new StringBuilder(); // a loop, not Collectors: under TeaVM 0.17 Collectors can crash the build (luvs TeaVmFriendlyTest)
+        for (var i = 0; i < properties.length; i++) styleValue.append(i > 0 ? " " : "").append(text(properties[i]));
+        return new HtmlAttribute("style", styleValue.toString());
     }
 
     /**

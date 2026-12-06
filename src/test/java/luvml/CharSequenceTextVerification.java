@@ -30,6 +30,7 @@ public class CharSequenceTextVerification {
         check("an enum's text, not its name", p(class_(Cls.btn_primary, Cls.card)), "<p class=\"btn-primary card\"></p>");
         check("strings as before", p(class_("a b", "c")), "<p class=\"a b c\"></p>");
         check("mixed", p(class_(Cls.btn_primary, "x")), "<p class=\"btn-primary x\"></p>");
+        check("styleAttr joins with a space", p(styleAttr("color: red;", "padding: 0;")), "<p style=\"color: red; padding: 0;\"></p>");
         System.out.println(failures == 0 ? "all CharSequence text checks passed" : failures + " FAILED");
         if (failures > 0) System.exit(1);
     }
