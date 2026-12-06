@@ -1,6 +1,6 @@
 # Measuring what a model guesses
 
-`ai-expectations.md` says the goal is an API a model can write by pure guess. This folder measures it instead of imagining it.
+`ai-expectations.md` says the goal is an API a model can write by pure guess. This folder measures it instead of imagining it. The CSS side has the same in luvs' own `ai-bias/`.
 
 - `tasks.txt`: 50 HTML snippets. `tasks2.txt`: 30 more, held out, to check that a fix generalises beyond the cases it was made from.
 - `Grader.java`: compiles each answer against this build, drops the ones that fail with javac's message, renders the rest with `HtmlRenderer` and compares the HTML structurally (attribute order and `async` versus `async="async"` do not matter).

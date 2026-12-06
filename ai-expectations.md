@@ -11,16 +11,16 @@ This file is where coding agents (and people) record each place the API surprise
 
 When a fix ships, move the entry to "Resolved" with the version, and delete the workaround from the tutorials.
 
-**Measuring.** Guesses are measured, not imagined: `ai-bias/` holds 80 HTML snippets and a grader that compiles a model's answers against this build and compares the HTML. Run a small model several times on them, with and without the tutorial, before and after a change (`ai-bias/README.md`).
+**Measuring.** Guesses are measured, not imagined: `ai-bias/` holds 80 HTML snippets and a grader that compiles a model's answers against this build and compares the HTML; luvs has the same for CSS in its own `ai-bias/` (80 CSS snippets). Run a small model several times on them, with and without the tutorial, before and after a change (`ai-bias/README.md` in each).
 
 ## Correctness (wrong output that compiles)
 
-### A `CssVariable` passed as a value writes its bare name
+### `.btn-primary` written as `btn_primary` gives `.btn_primary`
 
-- **Expected:** `color(primary)`, where `primary` is a `CssVariable`.
-- **Happened:** it emits `color: primary;`, invalid CSS that the browser drops. Only `primary.ref()` gives `var(--primary)`.
-- **Did:** `.ref()` everywhere.
-- **Proposal: FIX:** make the variable's text `var(--primary)`.
+- **Expected:** a constant `btn_primary` of a `CssClass` enum for the class `.btn-primary`, as a `CssVariable` constant `main_color` is `--main-color`. Every run guessed it so (2026-12-06, luvs `ai-bias/`).
+- **Happened:** `.btn_primary`, silently: a class is named exactly as its constant.
+- **Did:** the same constant in the HTML (`class_(btn_primary)`), so both sides say `btn_primary`; `selector(".btn-primary")` where the name must match CSS or scripts written elsewhere.
+- **Proposal: TEACH.** Turning `_` into `-` would rename every existing class with an underscore, in the CSS and the HTML alike, and break `block__element` names; the tutorial says it in bold.
 
 ### `blockquote(cite(url))`, `div(slot("x"))`, `th(abbr("Qty"))` build an element, silently
 
@@ -37,24 +37,25 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 
 ## luvs
 
-### Values that are not in `V`, or are named differently
+### `content("")` is luvml's `meta` attribute when luvml is imported
 
-- **Expected:** `flex(ONE)`, `flex_wrap(WRAP)`, `gap(px(8), px(14))`, `font_variant_numeric(TABULAR_NUMS)`.
-- **Happened:** `Flex` is not re-exported in `V`; `WRAP` exists only as `FW_WRAP` while `NONE` and `FLEX` have no prefix; `gap` takes one value; there is no `font_variant_numeric`.
-- **Did:** `flex(Flex.ONE)`, `flex_wrap(FW_WRAP)`, `row_gap(..), column_gap(..)`, `prop("font-variant-numeric", "tabular-nums")`.
-- **Proposal: FIX:** export every value enum through `V`, unprefixed aliases where unambiguous, varargs `gap`, the missing property.
+- **Expected:** `clearfix.after().____(content(""), ...)` for `content: ""`. Both runs without the tutorial wrote it.
+- **Happened:** `method ____ in class luvs.Selector cannot be applied to given types`: `content(String)` is `luvml.A.content`, more specific than luvs' `content(CharSequence)`.
+- **Did:** `content_("")`, which writes `content: ""` (plain text is quoted since luvs 2.6).
+- **Proposal: TEACH**, with `width_`, `height_`, `size_`, `translate_`. A luvs `content(String)` would make `meta(content(".."))` ambiguous in every file that imports both.
 
-### Typed values exist for some properties and not for others
+### The universal selector written `ALL` or `ANY`
 
-- **Expected:** `text_transform(UPPERCASE)`, `vertical_align(TOP)`, `text_decoration(NONE)`.
-- **Happened:** these take only a string, so a typo is never caught.
-- **Proposal: FIX** gradually; meanwhile pass the CSS keyword as a string.
+- **Expected:** `stack.child(ALL)`, `ALL.____(..)`, `group(ANY, ANY.before())` for `*`, by runs that had not read the tutorial.
+- **Happened:** `ANY` does not exist; `ALL` is the keyword `all`, and in a selector it throws since luvs 2.6 (it wrote `.stack > all` before).
+- **Did:** `$all`, as `$root` is `:root`.
+- **Proposal: TEACH.**
 
-### Prefixed value constants cannot be guessed
+### No id selector, no `attr(..)` on a `CssClass`
 
-- **Expected:** `justify_content(JC_SPACE_BETWEEN)`, `font_style(ITALIC)`.
-- **Happened:** `SPACE_BETWEEN` is unprefixed, `ITALIC` is `FS_ITALIC`.
-- **Proposal: FIX**, with "Values that are not in `V`".
+- **Expected:** `id("app").____(..)` for `#app` (luvml's `id` attribute answers), `kb.attr("disabled")` on a class.
+- **Did:** `selector("#app")`; `kb.withAttr("disabled")`. Tags and selectors have `attr(..)` since 2.6.
+- **Proposal: TEACH** "style by class, ids are for scripts". `attr(..)` stays off `CssClass`: inside an enum that implements it, the method would hide luvml's `attr(..)` in markup.
 
 ### `placeholder(...)` and `checked()` resolve to luvs `Selector` pseudo-classes when `luvs.Selector.*` is imported
 
@@ -63,25 +64,19 @@ When a fix ships, move the entry to "Resolved" with the version, and delete the 
 - **Did:** `placeholder_("...")` (the `_` forms added for the CssClass-enum case cover this too).
 - **Proposal: TEACH.**
 
-### No attribute selector on a `CssClass`, `Selector` has no `and()`, no id selectors
+## Resolved in luvs 2.6
 
-- **Expected:** `kb.attr("disabled")`, `line.and(cut).and(reading)`, a selector for `#lanes`.
-- **Did:** `kb.disabled()`, `line.and(cut, reading)`, classes instead of ids.
-- **Proposal: FIX** `attr(..)` and `Selector.and(..)`; TEACH "style by class, ids are for scripts".
+Measured with luvs' `ai-bias/` (Claude Haiku, 2026-12-06, two runs per prompt): the same answers graded against 2.5 and 2.6 went from 14 and 10 of 50 to 44 and 43 without the tutorial, from 36 and 36 to 48 and 50 with it; held out, 5 and 4 of 30 to 28 and 27, 18 and 15 to 29 and 29.
 
-### No `::highlight(name)` pseudo-element
-
-- **Expected:** `highlight("word").____(background_color(..))` for the CSS Custom Highlight API (`::highlight(word)`), like `before()` and `selection()`.
-- **Happened:** there is none; `PseudoElementMixin` has only the fixed pseudo-elements.
-- **Did:** `selector("::highlight(" + name + ")").____(...)`, with the name in a shared constant.
-- **Proposal: FIX:** `highlight(name)` on `Selector` (and a static one for the bare `::highlight(..)` rule), next to `selection()`.
-
-### `important(..)` takes no number
-
-- **Expected:** `z_index(important(2147483000))`, as `z_index(10)` takes a number.
-- **Happened:** `incompatible types: int cannot be converted to java.lang.CharSequence`.
-- **Did:** `z_index(important("2147483000"))`.
-- **Proposal: FIX:** `important(Number)` (or `importantly` on the property: `z_index(10).important()`).
+- **Wrong CSS that compiled.** `font_weight(600)` wrote `font-weight: 6` (the hundreds digit): it writes the number now. `transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE)` paired its arguments and wrote `background-color 0.2s, ease transform, 0.2s ease`: a new transition starts at each property after a duration or timing function. A `CssVariable` passed as a value wrote its bare name (`color(primary)` was `color: primary`): it writes `var(--primary)`, as `.ref()` does. `content_("")` wrote `content: ;` and `content_("→")` an unquoted `→`: plain text is quoted, keywords and functions stay.
+- **Keywords under their CSS names.** `WRAP`, `NOWRAP`, `ITALIC`, `COVER`, `CONTAIN`, `TABLE`, `BALANCE`, `MONOSPACE`, `TABULAR_NUMS`, `INFINITE`, `FORWARDS`, `ODD` did not exist (some only as `FW_WRAP`, `FS_ITALIC`, `OF_COVER`), while `NONE` and `SPACE_BETWEEN` had no prefix and the tutorial taught `JC_CENTER`, so models also wrote `JC_SPACE_BETWEEN` and `OV_HIDDEN`. Every value-enum constant is in `V` under its plain name, the prefixed families are complete, and about 165 keywords of everyday properties are constants (`css-keywords.txt` in luvs' tests lists them, and a test fails if one goes missing). This also answers "typed values for some properties and not others": a constant is checked by the compiler whatever the property takes.
+- **`ALL` and `COLOR` were ambiguous** with the tutorial's own import block (`V` and `CssProp` both declared them): `transition(ALL, s(0.15), EASE_IN_OUT)` did not compile. Both classes now carry the same constants, and `V` alone brings the property names.
+- **Several parts as several arguments.** `gap(px(8), px(16))`, `grid_template_columns(px(200), fr(1))`, `transform(translateY(px(1)), scale(0.98))`, `filter(grayscale(1), brightness(0.8))`, `outline(px(2), SOLID, ..)`, `box_shadow(shadow(..), shadow(..))` (comma separated), `flex(0, 0, px(240))`.
+- **Numbers.** `flex(1)`, `flex_shrink(0)`, `grid_column(1, 3)`, `z_index(important(9999))`, `display(NONE).important()`, and `0` for a length: `margin(0)`, `margin(0, AUTO)`, `inset(0)`, `top(0)` (another bare number for a length throws, naming `px(..)`).
+- **Value functions a model writes.** `hex("#222")`, `var(primary)`, `calc(percent(100).minus(rem(2)))`, `repeat(3, fr(1))`, `minmax(..)`, `span(2)`, `shadow(..)`, `url(..)`, `cubic_bezier(..)`, `steps(..)`, and every hyphenated CSS function in snake_case too (`linear_gradient`, `drop_shadow`, `translate_y`).
+- **Every property.** `font_variant_numeric` was one of 332 CSS properties without a function. Every property of the W3C list at REC, CR, CRD or WD status has one now, plus the shipped editor's-draft ones (`zoom`, `field-sizing`); a test checks the list.
+- **Selectors.** `focus_visible()`/`focusVisible()`, `focusWithin()`, `visited()`, `nthChild(2)`, `has(..)`, `where(..)`, `backdrop()`, `highlight(name)` (and a bare `highlight("word")` in `CssRules`), every hyphenated pseudo-class also in snake_case, `attr_starts_with(..)`, `h1.or(h2, h3)` and `group(..)`; on tags and selectors `attr(..)`, `and(..)` (`line.hover().and(cut)`), `target()`, `marker()`, `is(..)`.
+- **Media queries.** `media(max_width(px(600)), ..)` (a declaration is the feature), `min_width(..).and(max_width(..))`, `prefers_reduced_motion()`, `prefers_color_scheme(DARK)`, `REDUCE`.
 
 ## Resolved in 2.6
 
