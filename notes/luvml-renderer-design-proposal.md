@@ -2,7 +2,7 @@
 
 **Author:** Gemini
 **Date:** 2025-07-27
-**Status:** Proposed
+**Status:** Built, and kept here as design history. The classes ended up as `HtmlRenderer`, `XHtmlStringRenderer`, `RenderConfig`, `Out_I`, `StringBuilderOut` and `WriterOut` in `luvml.o`; the names below (`O`, `Cfg`, `Engine`) are the proposal's. To render a page, read [Rendering](../luvml_tutorial.md#rendering) in the tutorial.
 
 ## 1. Core Philosophy & Design Goals
 
@@ -19,7 +19,7 @@ This document outlines a plan to create a rendering engine for the LuvX/LuvML ob
 All new components will reside in a new `luvml.o` package to keep them organized and separate from the core DSL model.
 
 ```
-xyz-jphil-luvml/
+luvml/
 └── src/
     └── main/
         └── java/

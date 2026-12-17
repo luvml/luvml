@@ -1,10 +1,10 @@
 # luvml performance notes
 
-Moved out of luvml_tutorial.md: measurements and design history, not needed to write luvml code.
+Measurements and design history, not needed to write luvml code. The same findings, told for a reader, are in [PERFORMANCE.md](PERFORMANCE.md).
 
 ### Streaming vs building one big String first
 
-This is the reason PRP 03 exists, measured directly: build a page of N rows, then render it two ways — the real `HtmlRenderer` (writes each fragment straight to a `StringBuilderOut`, one pass) versus a deliberately naive baseline that returns a `String` at every recursion level and concatenates with `+` (the pattern streaming replaced). Best-of-3, JDK 25:
+Why the renderer streams, measured directly: build a page of N rows, then render it two ways — the real `HtmlRenderer` (writes each fragment straight to a `StringBuilderOut`, one pass) versus a deliberately naive baseline that returns a `String` at every recursion level and concatenates with `+` (the pattern streaming replaced). Best-of-3, JDK 25:
 
 ```
     rows   streaming(ms)  naive-concat(ms)       ratio
@@ -19,7 +19,7 @@ Streaming is linear in document size; naive concatenation of a wide container is
 
 ### Performance vs other Java view libraries
 
-Measured with JMH against [htmlflow](https://github.com/xmlet/HtmlFlow) and [j2html](https://github.com/j2html/j2html) on htmlflow's own published benchmark workloads ("stocks" table, "presentations" list — harness: [xmlet/template-benchmark](https://github.com/xmlet/template-benchmark)), throughput on JDK 25. Two comparisons, because there are two honestly different ways to write the luvml side:
+Measured with JMH against [htmlflow](https://github.com/xmlet/HtmlFlow) and [j2html](https://github.com/tipsy/j2html) on htmlflow's own published benchmark workloads ("stocks" table, "presentations" list — harness: [xmlet/template-benchmark](https://github.com/xmlet/template-benchmark)), throughput on JDK 25. Two comparisons, because there are two honestly different ways to write the luvml side:
 
 **Same style as j2html — a fresh element tree built on every render:**
 
@@ -47,7 +47,7 @@ LuvmlTemplate.stocks         thrpt   10  112252.437 ±  7449.195  ops/s
 
 On the table page this **beats htmlflow** (112,252 vs 64,961 ops/s) — most of that page is static markup (meta tags, a CSS block) that this approach never rebuilds, and the 20 dynamic rows are cheap to hand-write. On the list page htmlflow still wins clearly (282,465 vs 83,929) — its per-item content there is rendered with `.raw(...)` (unescaped), while luvml's version properly HTML-escapes the same text, which is extra real work htmlflow's number isn't paying for. That asymmetry is disclosed, not hidden: it means the list-page gap is partly "htmlflow skips a safety step here," not purely architecture.
 
-The trade highlighted at the top of this tutorial applies here too: this template style is *harder to write* (hand-rolled string building for the dynamic part, no type safety there) in exchange for not re-allocating the static majority of the page on every render. Reach for it on a hot, high-traffic endpoint where a page's structure is fixed and only a few values change; keep the plain tree-building style everywhere else.
+The trade: this template style is *harder to write* (hand-rolled string building for the dynamic part, no type safety there) in exchange for not re-allocating the static majority of the page on every render. Reach for it on a hot, high-traffic endpoint where a page's structure is fixed and only a few values change; keep the plain tree-building style everywhere else.
 
 **Is caching a rendered String "cheating" compared to htmlflow?** No — checked against htmlflow's own source rather than assumed. htmlflow does the same thing internally: a one-time "preprocessing" pass turns a view into a chain of `HtmlContinuation` objects, and `HtmlContinuationSyncStatic` holds a precomputed `String staticHtmlBlock` (even `.intern()`-ed) whose entire job on every render is `visitor.write(staticHtmlBlock)`. htmlflow does not regenerate static markup by walking objects on every render either — it also caches pre-rendered static text and only recomputes the genuinely dynamic parts. The `LuvmlTemplate` prototype above independently arrives at the same technique by hand; htmlflow automates it and can interleave many dynamic points in one chain, which is real, and is the gap described next.
 
@@ -78,7 +78,7 @@ So: `DynamicFrag` is a real, correctly-scoped, now-working feature — build a t
 
 Diagnosed directly rather than guessed: on the `presentations` page (10 panels, each with a long free-text summary, some 500-800 characters, already containing real HTML entities and `<br/>` tags), **escaping and whitespace-normalizing that text accounted for 70% of total render time.** That explains the disproportionate `stocks`-vs-`presentations` gap — `stocks`' cells are short numbers where escaping is nearly free; `presentations`' summaries are long text where it dominates — and it explains why htmlflow wins presentations by such a wide margin: its own comparator for that page uses `.raw(...)` and pays none of this cost, while luvml's did, correctly, until now optionally.
 
-Two things followed. First, the escaping/normalization code itself got faster (bulk-copying unchanged runs instead of a char-by-char rebuild — a real, verified, safe improvement, but it reduces the cost's constant factor, it doesn't remove the cost). Second, `T.raw(content)` / `T.blockRaw(content)` were added as the genuine escape hatch (documented above under "What the renderer does for you") — several real luvml users were already hand-rolling their own version of this, which is exactly the sign a library is missing something it should provide directly. Using it for the one long field where it matters, matching what htmlflow's own comparator does for the same page:
+Two things followed. First, the escaping/normalization code itself got faster (bulk-copying unchanged runs instead of a char-by-char rebuild — a real, verified, safe improvement, but it reduces the cost's constant factor, it doesn't remove the cost). Second, `T.raw(content)` / `T.blockRaw(content)` were added as the genuine escape hatch (see [Rendering](luvml_tutorial.md#rendering) in the tutorial) — several real luvml users were already hand-rolling their own version of this, which is exactly the sign a library is missing something it should provide directly. Using it for the one long field where it matters, matching what htmlflow's own comparator does for the same page:
 
 ```
 Benchmark                               stocks (ops/s)   presentations (ops/s)

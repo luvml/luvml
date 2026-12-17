@@ -1,16 +1,18 @@
 # luvml internals: the Frag_I hierarchy
 
-Moved out of luvml_tutorial.md: only needed when writing a renderer, parser or printer over a luvml tree.
+Only needed when writing a renderer, parser or printer over a luvml tree, not for creating HTML, XHTML or XML with it.
 
-These are not needed if you just wish to use luvml for creating html/xhtml/xml, but the following records the internal implementation of luvml. LuxX is a the core concept on top of which luvml is made. Everything in any structured luml/luvx DOM tree is a **fragment** (`Frag_I`):
+luvml is built on [luvx-base](https://github.com/luvml/luvx-base) (package `luvx`). Everything in a luvml tree is a **fragment** (`Frag_I`):
 
 ```java
 package luvx;
 
-public interface Frag_I<I extends Frag_I<I>> {
+public interface Frag_I<I extends Frag_I<I>> extends Self_I<I>, NameOnlyCharSeq {
     FragType_I<I> fragType(); // Union type discrimination
 }
 ```
+
+A fragment is a `CharSequence` in name only, so that it can stand next to plain strings in one argument list; its text methods throw.
 
 ### Frag_I Hierarchy and Exhaustive Pattern Matching
 
@@ -19,6 +21,7 @@ This creates a flexible hierarchy that adapts to any grammar. **Derive it, do no
 ```
 Frag_I<I>                                  // Root: any structured piece
 ├── Attr_I<I>                              // Key-value pairs: id="main", color="red"
+│   └── Behavior_I<I>                      // Attributes with no markup: Listener_I, Ref_I, Prop_I
 ├── Node_I<I>                              // Content nodes
 │   ├── AttributelessNode_I<I>             // Nodes that cannot have attributes
 │   │   ├── StringNode_I<I>                // Nodes containing string content
@@ -49,10 +52,13 @@ The exhaustive pattern matching is responsible for making it possible to mix `At
 ```java
 String processFragment(Frag_I<?> frag) {
     return switch (frag.fragType()) {
-        case Attr_T a -> {
-            var attr = a.attr(); // Type: Attr_I - NO CASTING!
-            yield "Attribute: " + attr.name() + "=" + attr.value();
-        }
+        case Attr_T a -> switch (a.attrType()) {
+            case MarkupAttr_T m -> {
+                var attr = m.markupAttr(); // Type: Attr_I - NO CASTING!
+                yield "Attribute: " + attr.name() + "=" + attr.value();
+            }
+            case Behavior_T b -> "Behavior, no markup: " + b.behavior().name();
+        };
         case Node_T n -> switch (n.nodeType()) {
             case Element_T e -> switch (e.elementType()) {
                 case SelfClosingElement_T sce -> switch (sce.selfClosingElementType()) {

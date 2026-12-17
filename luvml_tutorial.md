@@ -13,9 +13,9 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 </dependency>
 ```
 
-GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](../luvs/luvs_tutorial.md)** (type-safe CSS), **[luvue](../luvue/README.md)** (Vue templates).
+GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](https://github.com/luvml/luvs/blob/main/luvs_tutorial.md)** (type-safe CSS), **[luvtea](https://github.com/luvml/luvtea)** (luvml in the browser), **[luvue](https://github.com/luvml/luvue)** (Vue templates).
 
-**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.6/luvml-2.6.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
+**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.7/luvml-2.7.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
 
 ## Looking things up: `jacli`
 
@@ -181,7 +181,7 @@ var app = App.mount(document.getElementById("app"), c::view);
 ```
 
 - After every handler the view is built again and the DOM is changed to match it. Every element that still matches is kept, so focus, caret and typed text survive. Write the view as plain Java: `"Count: " + count`, an ordinary `if` or `if_(...)`, a stream over a list.
-- After anything else that changes state (a timer, a promise, a message), call `app.redraw()`.
+- Anything else that changes state (a timer, a promise, a message) goes through `app.update(() -> ...)`: the change, then a redraw. `app.redraw()` alone redraws.
 - Give list items an `id` when they can move, so each keeps its element.
 - Mounted on HTML that a server rendered from the same view, it adopts the HTML and attaches the listeners.
 - A listener returned from a dynamic child (`dynamicFrag(() -> onclick(..))`) throws, because it cannot reach the element: put it on the element, where `if_(on, () -> onclick(..))` works.

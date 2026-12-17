@@ -90,4 +90,4 @@ Opting into `raw(...)` where it matters is a ~2.8-2.9x win on this page. htmlflo
 
 **`raw(...)` is unsafe by design** — it is the same risk as string-concatenating HTML by hand, and exists for exactly the case above: content you already trust or have already escaped yourself, where you've actually measured that escaping it is a real cost. `text(...)` remains the default, and should stay the default in your code too, unless you have the same kind of evidence this section does.
 
-Full walkthrough, including the streaming/`<pre>` bug fixes and the naive-concatenation benchmark method: [`luvml_tutorial.md`](luvml_tutorial.md#streaming-vs-building-one-big-string-first).
+The working notes behind this page, with the raw benchmark output and the naive-concatenation method: [`luvml_performance.md`](luvml_performance.md). How to render and stream a page: the [tutorial](luvml_tutorial.md#rendering).
