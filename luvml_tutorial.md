@@ -9,13 +9,13 @@ A concise guide to LUVML (Luv Markup Language), a type-safe Java DSL for HTML/XM
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvml</artifactId>
-	<version>2.7</version>
+	<version>2.8</version>
 </dependency>
 ```
 
 GitHub repo: https://github.com/luvml/luvml. Related: **[luvs](https://github.com/luvml/luvs/blob/main/luvs_tutorial.md)** (type-safe CSS), **[luvtea](https://github.com/luvml/luvtea)** (luvml in the browser), **[luvue](https://github.com/luvml/luvue)** (Vue templates).
 
-**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.7/luvml-2.7.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
+**A stale jar looks like a luvml bug.** Versions move only on deliberate releases, so Maven never re-resolves and an old jar can sit in `~/.m2` for months. When output changes for no visible reason, compare the jar's date with the source (`ls -la ~/.m2/repository/io/github/luvml/luvml/2.8/luvml-2.8.jar`) and rebuild in order: `luvx-char_sequence`, `luvx-base`, `luvml`, `luvs`, each `mvn -o install -DskipTests`.
 
 ## Looking things up: `jacli`
 

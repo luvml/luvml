@@ -28,7 +28,7 @@ System.out.println(HtmlRenderer.asString(page));
 <dependency>
     <groupId>io.github.luvml</groupId>
     <artifactId>luvml</artifactId>
-    <version>2.7</version>
+    <version>2.8</version>
 </dependency>
 ```
 
