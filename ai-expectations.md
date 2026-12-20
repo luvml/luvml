@@ -102,3 +102,13 @@ Measured with luvs' `ai-bias/` (Claude Haiku, 2026-12-06, two runs per prompt): 
 - **Inside an enum implementing `CssClass`, `checked`, `disabled`, `required`, `placeholder` (and `name`) were hidden by inherited methods.** Each has a `_` form that works everywhere: `checked_(on)`, `required_()`.
 - **The tutorial's `form(method().Post(), ...)` and luvs' `luvml.C.style(..)` did not exist.** Tutorials corrected: `methodPost()`, `E.style(rules)`.
 - **A helper method hides a static-imported DSL method of the same name; jbang default-package code cannot static-import a `CssClass` enum.** Both are taught in the tutorials.
+- **The tutorial's `form(method().Post(), ...)` and luvs' `luvml.C.style(..)` did not exist.** Tutorials corrected: `methodPost()`, `E.style(rules)`.
+- **A helper method hides a static-imported DSL method of the same name; jbang default-package code cannot static-import a `CssClass` enum.** Both are taught in the tutorials.
+
+### `div(class_("x"), listOfFrags)` does not compile
+
+- **Expected:** an element takes attributes and then a `List<Frag_I<?>>` of children, as JSX takes an array.
+- **Happened:** `no suitable method found for div(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)`; only `div(Iterable)` alone or `div(Frag_I<?>...)` exist.
+- **Did:** returned `frags(list.toArray(Frag_I<?>[]::new))` from the helper that builds the children.
+- **Proposal: TEACH** (or FIX with a fragment form that takes an `Iterable`): show the list-plus-attributes case in the tutorial.
+- **Fixed in 2.8**: every container element has `el(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest)`, generated, so `ul(id("l"), rows)` works with any `List`, `Set` or other `Iterable` of fragments (a `List<BlockContainerElement>` too). The first argument is one child (usually an attribute); `frags(list)` still works. Not added: a `Stream` form (with it `ul(x, null)` stops compiling as ambiguous) and a widened one-argument `ul(Iterable<? extends Frag_I<?>>)` (same erasure as the existing one), so `ul(listOfLi)` with a `List<BlockContainerElement>` alone still needs `frags(list)`.

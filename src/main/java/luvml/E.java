@@ -106,6 +106,16 @@ public final class E {
     return inlineContainer("a", fragments);
   }
 
+  public static InlineContainerElement a(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("a", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("a", all);
+  }
+
   public static InlineContainerElement a(CharSequence... textContent) {
     return inlineContainer("a", textContent);
   }
@@ -122,6 +132,16 @@ public final class E {
     return inlineContainer("abbr", fragments);
   }
 
+  public static InlineContainerElement abbr(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("abbr", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("abbr", all);
+  }
+
   public static InlineContainerElement abbr(CharSequence... textContent) {
     return inlineContainer("abbr", textContent);
   }
@@ -136,6 +156,16 @@ public final class E {
 
   public static BlockContainerElement address(Iterable<Frag_I<?>> fragments) {
     return blockContainer("address", fragments);
+  }
+
+  public static BlockContainerElement address(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("address", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("address", all);
   }
 
   public static BlockContainerElement address(CharSequence... textContent) {
@@ -162,6 +192,16 @@ public final class E {
     return blockContainer("article", fragments);
   }
 
+  public static BlockContainerElement article(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("article", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("article", all);
+  }
+
   public static BlockContainerElement article(CharSequence... textContent) {
     return blockContainer("article", textContent);
   }
@@ -176,6 +216,16 @@ public final class E {
 
   public static BlockContainerElement aside(Iterable<Frag_I<?>> fragments) {
     return blockContainer("aside", fragments);
+  }
+
+  public static BlockContainerElement aside(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("aside", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("aside", all);
   }
 
   public static BlockContainerElement aside(CharSequence... textContent) {
@@ -194,6 +244,16 @@ public final class E {
     return inlineContainer("audio", fragments);
   }
 
+  public static InlineContainerElement audio(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("audio", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("audio", all);
+  }
+
   public static InlineContainerElement audio(CharSequence... textContent) {
     return inlineContainer("audio", textContent);
   }
@@ -208,6 +268,16 @@ public final class E {
 
   public static InlineContainerElement b(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("b", fragments);
+  }
+
+  public static InlineContainerElement b(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("b", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("b", all);
   }
 
   public static InlineContainerElement b(CharSequence... textContent) {
@@ -234,6 +304,16 @@ public final class E {
     return inlineContainer("bdi", fragments);
   }
 
+  public static InlineContainerElement bdi(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("bdi", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("bdi", all);
+  }
+
   public static InlineContainerElement bdi(CharSequence... textContent) {
     return inlineContainer("bdi", textContent);
   }
@@ -248,6 +328,16 @@ public final class E {
 
   public static InlineContainerElement bdo(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("bdo", fragments);
+  }
+
+  public static InlineContainerElement bdo(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("bdo", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("bdo", all);
   }
 
   public static InlineContainerElement bdo(CharSequence... textContent) {
@@ -266,6 +356,17 @@ public final class E {
     return blockContainer("blockquote", fragments);
   }
 
+  public static BlockContainerElement blockquote(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("blockquote", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("blockquote", all);
+  }
+
   public static BlockContainerElement blockquote(CharSequence... textContent) {
     return blockContainer("blockquote", textContent);
   }
@@ -280,6 +381,16 @@ public final class E {
 
   public static BlockContainerElement body(Iterable<Frag_I<?>> fragments) {
     return blockContainer("body", fragments);
+  }
+
+  public static BlockContainerElement body(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("body", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("body", all);
   }
 
   public static BlockContainerElement body(CharSequence... textContent) {
@@ -306,6 +417,16 @@ public final class E {
     return inlineContainer("button", fragments);
   }
 
+  public static InlineContainerElement button(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("button", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("button", all);
+  }
+
   public static InlineContainerElement button(CharSequence... textContent) {
     return inlineContainer("button", textContent);
   }
@@ -320,6 +441,16 @@ public final class E {
 
   public static InlineContainerElement canvas(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("canvas", fragments);
+  }
+
+  public static InlineContainerElement canvas(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("canvas", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("canvas", all);
   }
 
   public static InlineContainerElement canvas(CharSequence... textContent) {
@@ -338,6 +469,16 @@ public final class E {
     return blockContainer("caption", fragments);
   }
 
+  public static BlockContainerElement caption(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("caption", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("caption", all);
+  }
+
   public static BlockContainerElement caption(CharSequence... textContent) {
     return blockContainer("caption", textContent);
   }
@@ -354,6 +495,16 @@ public final class E {
     return inlineContainer("cite", fragments);
   }
 
+  public static InlineContainerElement cite(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("cite", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("cite", all);
+  }
+
   public static InlineContainerElement cite(CharSequence... textContent) {
     return inlineContainer("cite", textContent);
   }
@@ -368,6 +519,16 @@ public final class E {
 
   public static InlineContainerElement code(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("code", fragments);
+  }
+
+  public static InlineContainerElement code(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("code", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("code", all);
   }
 
   public static InlineContainerElement code(CharSequence... textContent) {
@@ -394,6 +555,17 @@ public final class E {
     return blockContainer("colgroup", fragments);
   }
 
+  public static BlockContainerElement colgroup(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("colgroup", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("colgroup", all);
+  }
+
   public static BlockContainerElement colgroup(CharSequence... textContent) {
     return blockContainer("colgroup", textContent);
   }
@@ -408,6 +580,16 @@ public final class E {
 
   public static InlineContainerElement data(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("data", fragments);
+  }
+
+  public static InlineContainerElement data(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("data", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("data", all);
   }
 
   public static InlineContainerElement data(CharSequence... textContent) {
@@ -426,6 +608,17 @@ public final class E {
     return inlineContainer("datalist", fragments);
   }
 
+  public static InlineContainerElement datalist(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("datalist", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("datalist", all);
+  }
+
   public static InlineContainerElement datalist(CharSequence... textContent) {
     return inlineContainer("datalist", textContent);
   }
@@ -440,6 +633,16 @@ public final class E {
 
   public static BlockContainerElement dd(Iterable<Frag_I<?>> fragments) {
     return blockContainer("dd", fragments);
+  }
+
+  public static BlockContainerElement dd(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("dd", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("dd", all);
   }
 
   public static BlockContainerElement dd(CharSequence... textContent) {
@@ -458,6 +661,16 @@ public final class E {
     return inlineContainer("del", fragments);
   }
 
+  public static InlineContainerElement del(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("del", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("del", all);
+  }
+
   public static InlineContainerElement del(CharSequence... textContent) {
     return inlineContainer("del", textContent);
   }
@@ -472,6 +685,16 @@ public final class E {
 
   public static BlockContainerElement details(Iterable<Frag_I<?>> fragments) {
     return blockContainer("details", fragments);
+  }
+
+  public static BlockContainerElement details(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("details", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("details", all);
   }
 
   public static BlockContainerElement details(CharSequence... textContent) {
@@ -490,6 +713,16 @@ public final class E {
     return inlineContainer("dfn", fragments);
   }
 
+  public static InlineContainerElement dfn(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("dfn", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("dfn", all);
+  }
+
   public static InlineContainerElement dfn(CharSequence... textContent) {
     return inlineContainer("dfn", textContent);
   }
@@ -504,6 +737,16 @@ public final class E {
 
   public static BlockContainerElement dialog(Iterable<Frag_I<?>> fragments) {
     return blockContainer("dialog", fragments);
+  }
+
+  public static BlockContainerElement dialog(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("dialog", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("dialog", all);
   }
 
   public static BlockContainerElement dialog(CharSequence... textContent) {
@@ -522,6 +765,16 @@ public final class E {
     return blockContainer("div", fragments);
   }
 
+  public static BlockContainerElement div(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("div", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("div", all);
+  }
+
   public static BlockContainerElement div(CharSequence... textContent) {
     return blockContainer("div", textContent);
   }
@@ -536,6 +789,16 @@ public final class E {
 
   public static BlockContainerElement dl(Iterable<Frag_I<?>> fragments) {
     return blockContainer("dl", fragments);
+  }
+
+  public static BlockContainerElement dl(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("dl", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("dl", all);
   }
 
   public static BlockContainerElement dl(CharSequence... textContent) {
@@ -554,6 +817,16 @@ public final class E {
     return blockContainer("dt", fragments);
   }
 
+  public static BlockContainerElement dt(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("dt", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("dt", all);
+  }
+
   public static BlockContainerElement dt(CharSequence... textContent) {
     return blockContainer("dt", textContent);
   }
@@ -568,6 +841,16 @@ public final class E {
 
   public static InlineContainerElement em(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("em", fragments);
+  }
+
+  public static InlineContainerElement em(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("em", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("em", all);
   }
 
   public static InlineContainerElement em(CharSequence... textContent) {
@@ -594,6 +877,17 @@ public final class E {
     return blockContainer("fieldset", fragments);
   }
 
+  public static BlockContainerElement fieldset(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("fieldset", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("fieldset", all);
+  }
+
   public static BlockContainerElement fieldset(CharSequence... textContent) {
     return blockContainer("fieldset", textContent);
   }
@@ -608,6 +902,17 @@ public final class E {
 
   public static BlockContainerElement figcaption(Iterable<Frag_I<?>> fragments) {
     return blockContainer("figcaption", fragments);
+  }
+
+  public static BlockContainerElement figcaption(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("figcaption", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("figcaption", all);
   }
 
   public static BlockContainerElement figcaption(CharSequence... textContent) {
@@ -626,6 +931,16 @@ public final class E {
     return blockContainer("figure", fragments);
   }
 
+  public static BlockContainerElement figure(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("figure", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("figure", all);
+  }
+
   public static BlockContainerElement figure(CharSequence... textContent) {
     return blockContainer("figure", textContent);
   }
@@ -640,6 +955,16 @@ public final class E {
 
   public static BlockContainerElement footer(Iterable<Frag_I<?>> fragments) {
     return blockContainer("footer", fragments);
+  }
+
+  public static BlockContainerElement footer(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("footer", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("footer", all);
   }
 
   public static BlockContainerElement footer(CharSequence... textContent) {
@@ -658,6 +983,16 @@ public final class E {
     return blockContainer("form", fragments);
   }
 
+  public static BlockContainerElement form(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("form", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("form", all);
+  }
+
   public static BlockContainerElement form(CharSequence... textContent) {
     return blockContainer("form", textContent);
   }
@@ -672,6 +1007,16 @@ public final class E {
 
   public static BlockContainerElement h1(Iterable<Frag_I<?>> fragments) {
     return blockContainer("h1", fragments);
+  }
+
+  public static BlockContainerElement h1(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h1", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h1", all);
   }
 
   public static BlockContainerElement h1(CharSequence... textContent) {
@@ -690,6 +1035,16 @@ public final class E {
     return blockContainer("h2", fragments);
   }
 
+  public static BlockContainerElement h2(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h2", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h2", all);
+  }
+
   public static BlockContainerElement h2(CharSequence... textContent) {
     return blockContainer("h2", textContent);
   }
@@ -704,6 +1059,16 @@ public final class E {
 
   public static BlockContainerElement h3(Iterable<Frag_I<?>> fragments) {
     return blockContainer("h3", fragments);
+  }
+
+  public static BlockContainerElement h3(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h3", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h3", all);
   }
 
   public static BlockContainerElement h3(CharSequence... textContent) {
@@ -722,6 +1087,16 @@ public final class E {
     return blockContainer("h4", fragments);
   }
 
+  public static BlockContainerElement h4(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h4", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h4", all);
+  }
+
   public static BlockContainerElement h4(CharSequence... textContent) {
     return blockContainer("h4", textContent);
   }
@@ -736,6 +1111,16 @@ public final class E {
 
   public static BlockContainerElement h5(Iterable<Frag_I<?>> fragments) {
     return blockContainer("h5", fragments);
+  }
+
+  public static BlockContainerElement h5(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h5", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h5", all);
   }
 
   public static BlockContainerElement h5(CharSequence... textContent) {
@@ -754,6 +1139,16 @@ public final class E {
     return blockContainer("h6", fragments);
   }
 
+  public static BlockContainerElement h6(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("h6", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("h6", all);
+  }
+
   public static BlockContainerElement h6(CharSequence... textContent) {
     return blockContainer("h6", textContent);
   }
@@ -768,6 +1163,16 @@ public final class E {
 
   public static BlockContainerElement head(Iterable<Frag_I<?>> fragments) {
     return blockContainer("head", fragments);
+  }
+
+  public static BlockContainerElement head(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("head", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("head", all);
   }
 
   public static BlockContainerElement head(CharSequence... textContent) {
@@ -786,6 +1191,16 @@ public final class E {
     return blockContainer("header", fragments);
   }
 
+  public static BlockContainerElement header(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("header", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("header", all);
+  }
+
   public static BlockContainerElement header(CharSequence... textContent) {
     return blockContainer("header", textContent);
   }
@@ -800,6 +1215,16 @@ public final class E {
 
   public static BlockContainerElement hgroup(Iterable<Frag_I<?>> fragments) {
     return blockContainer("hgroup", fragments);
+  }
+
+  public static BlockContainerElement hgroup(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("hgroup", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("hgroup", all);
   }
 
   public static BlockContainerElement hgroup(CharSequence... textContent) {
@@ -826,6 +1251,16 @@ public final class E {
     return blockContainer("html", fragments);
   }
 
+  public static BlockContainerElement html(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("html", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("html", all);
+  }
+
   public static BlockContainerElement html(CharSequence... textContent) {
     return blockContainer("html", textContent);
   }
@@ -842,6 +1277,16 @@ public final class E {
     return inlineContainer("i", fragments);
   }
 
+  public static InlineContainerElement i(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("i", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("i", all);
+  }
+
   public static InlineContainerElement i(CharSequence... textContent) {
     return inlineContainer("i", textContent);
   }
@@ -856,6 +1301,16 @@ public final class E {
 
   public static InlineContainerElement iframe(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("iframe", fragments);
+  }
+
+  public static InlineContainerElement iframe(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("iframe", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("iframe", all);
   }
 
   public static InlineContainerElement iframe(CharSequence... textContent) {
@@ -890,6 +1345,16 @@ public final class E {
     return inlineContainer("ins", fragments);
   }
 
+  public static InlineContainerElement ins(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("ins", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("ins", all);
+  }
+
   public static InlineContainerElement ins(CharSequence... textContent) {
     return inlineContainer("ins", textContent);
   }
@@ -904,6 +1369,16 @@ public final class E {
 
   public static InlineContainerElement kbd(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("kbd", fragments);
+  }
+
+  public static InlineContainerElement kbd(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("kbd", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("kbd", all);
   }
 
   public static InlineContainerElement kbd(CharSequence... textContent) {
@@ -922,6 +1397,16 @@ public final class E {
     return inlineContainer("label", fragments);
   }
 
+  public static InlineContainerElement label(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("label", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("label", all);
+  }
+
   public static InlineContainerElement label(CharSequence... textContent) {
     return inlineContainer("label", textContent);
   }
@@ -938,6 +1423,16 @@ public final class E {
     return blockContainer("legend", fragments);
   }
 
+  public static BlockContainerElement legend(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("legend", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("legend", all);
+  }
+
   public static BlockContainerElement legend(CharSequence... textContent) {
     return blockContainer("legend", textContent);
   }
@@ -952,6 +1447,16 @@ public final class E {
 
   public static BlockContainerElement li(Iterable<Frag_I<?>> fragments) {
     return blockContainer("li", fragments);
+  }
+
+  public static BlockContainerElement li(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("li", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("li", all);
   }
 
   public static BlockContainerElement li(CharSequence... textContent) {
@@ -978,6 +1483,16 @@ public final class E {
     return blockContainer("main", fragments);
   }
 
+  public static BlockContainerElement main(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("main", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("main", all);
+  }
+
   public static BlockContainerElement main(CharSequence... textContent) {
     return blockContainer("main", textContent);
   }
@@ -992,6 +1507,16 @@ public final class E {
 
   public static InlineContainerElement map(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("map", fragments);
+  }
+
+  public static InlineContainerElement map(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("map", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("map", all);
   }
 
   public static InlineContainerElement map(CharSequence... textContent) {
@@ -1010,6 +1535,16 @@ public final class E {
     return inlineContainer("mark", fragments);
   }
 
+  public static InlineContainerElement mark(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("mark", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("mark", all);
+  }
+
   public static InlineContainerElement mark(CharSequence... textContent) {
     return inlineContainer("mark", textContent);
   }
@@ -1026,6 +1561,16 @@ public final class E {
     return inlineContainer("math", fragments);
   }
 
+  public static InlineContainerElement math(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("math", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("math", all);
+  }
+
   public static InlineContainerElement math(CharSequence... textContent) {
     return inlineContainer("math", textContent);
   }
@@ -1040,6 +1585,16 @@ public final class E {
 
   public static BlockContainerElement menu(Iterable<Frag_I<?>> fragments) {
     return blockContainer("menu", fragments);
+  }
+
+  public static BlockContainerElement menu(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("menu", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("menu", all);
   }
 
   public static BlockContainerElement menu(CharSequence... textContent) {
@@ -1066,6 +1621,16 @@ public final class E {
     return inlineContainer("meter", fragments);
   }
 
+  public static InlineContainerElement meter(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("meter", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("meter", all);
+  }
+
   public static InlineContainerElement meter(CharSequence... textContent) {
     return inlineContainer("meter", textContent);
   }
@@ -1080,6 +1645,16 @@ public final class E {
 
   public static BlockContainerElement nav(Iterable<Frag_I<?>> fragments) {
     return blockContainer("nav", fragments);
+  }
+
+  public static BlockContainerElement nav(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("nav", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("nav", all);
   }
 
   public static BlockContainerElement nav(CharSequence... textContent) {
@@ -1098,6 +1673,17 @@ public final class E {
     return inlineContainer("noscript", fragments);
   }
 
+  public static InlineContainerElement noscript(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("noscript", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("noscript", all);
+  }
+
   public static InlineContainerElement noscript(CharSequence... textContent) {
     return inlineContainer("noscript", textContent);
   }
@@ -1112,6 +1698,16 @@ public final class E {
 
   public static InlineContainerElement object(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("object", fragments);
+  }
+
+  public static InlineContainerElement object(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("object", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("object", all);
   }
 
   public static InlineContainerElement object(CharSequence... textContent) {
@@ -1130,6 +1726,16 @@ public final class E {
     return blockContainer("ol", fragments);
   }
 
+  public static BlockContainerElement ol(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("ol", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("ol", all);
+  }
+
   public static BlockContainerElement ol(CharSequence... textContent) {
     return blockContainer("ol", textContent);
   }
@@ -1144,6 +1750,17 @@ public final class E {
 
   public static BlockContainerElement optgroup(Iterable<Frag_I<?>> fragments) {
     return blockContainer("optgroup", fragments);
+  }
+
+  public static BlockContainerElement optgroup(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("optgroup", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("optgroup", all);
   }
 
   public static BlockContainerElement optgroup(CharSequence... textContent) {
@@ -1162,6 +1779,16 @@ public final class E {
     return blockContainer("option", fragments);
   }
 
+  public static BlockContainerElement option(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("option", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("option", all);
+  }
+
   public static BlockContainerElement option(CharSequence... textContent) {
     return blockContainer("option", textContent);
   }
@@ -1176,6 +1803,16 @@ public final class E {
 
   public static InlineContainerElement output(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("output", fragments);
+  }
+
+  public static InlineContainerElement output(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("output", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("output", all);
   }
 
   public static InlineContainerElement output(CharSequence... textContent) {
@@ -1194,6 +1831,16 @@ public final class E {
     return blockContainer("p", fragments);
   }
 
+  public static BlockContainerElement p(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("p", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("p", all);
+  }
+
   public static BlockContainerElement p(CharSequence... textContent) {
     return blockContainer("p", textContent);
   }
@@ -1208,6 +1855,17 @@ public final class E {
 
   public static InlineContainerElement picture(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("picture", fragments);
+  }
+
+  public static InlineContainerElement picture(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("picture", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("picture", all);
   }
 
   public static InlineContainerElement picture(CharSequence... textContent) {
@@ -1226,6 +1884,16 @@ public final class E {
     return blockContainer("pre", fragments);
   }
 
+  public static BlockContainerElement pre(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("pre", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("pre", all);
+  }
+
   public static BlockContainerElement pre(CharSequence... textContent) {
     return blockContainer("pre", textContent);
   }
@@ -1240,6 +1908,17 @@ public final class E {
 
   public static InlineContainerElement progress(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("progress", fragments);
+  }
+
+  public static InlineContainerElement progress(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("progress", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("progress", all);
   }
 
   public static InlineContainerElement progress(CharSequence... textContent) {
@@ -1258,6 +1937,16 @@ public final class E {
     return inlineContainer("q", fragments);
   }
 
+  public static InlineContainerElement q(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("q", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("q", all);
+  }
+
   public static InlineContainerElement q(CharSequence... textContent) {
     return inlineContainer("q", textContent);
   }
@@ -1272,6 +1961,16 @@ public final class E {
 
   public static BlockContainerElement rp(Iterable<Frag_I<?>> fragments) {
     return blockContainer("rp", fragments);
+  }
+
+  public static BlockContainerElement rp(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("rp", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("rp", all);
   }
 
   public static BlockContainerElement rp(CharSequence... textContent) {
@@ -1290,6 +1989,16 @@ public final class E {
     return blockContainer("rt", fragments);
   }
 
+  public static BlockContainerElement rt(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("rt", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("rt", all);
+  }
+
   public static BlockContainerElement rt(CharSequence... textContent) {
     return blockContainer("rt", textContent);
   }
@@ -1304,6 +2013,16 @@ public final class E {
 
   public static InlineContainerElement ruby(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("ruby", fragments);
+  }
+
+  public static InlineContainerElement ruby(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("ruby", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("ruby", all);
   }
 
   public static InlineContainerElement ruby(CharSequence... textContent) {
@@ -1322,6 +2041,16 @@ public final class E {
     return inlineContainer("s", fragments);
   }
 
+  public static InlineContainerElement s(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("s", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("s", all);
+  }
+
   public static InlineContainerElement s(CharSequence... textContent) {
     return inlineContainer("s", textContent);
   }
@@ -1336,6 +2065,16 @@ public final class E {
 
   public static InlineContainerElement samp(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("samp", fragments);
+  }
+
+  public static InlineContainerElement samp(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("samp", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("samp", all);
   }
 
   public static InlineContainerElement samp(CharSequence... textContent) {
@@ -1366,6 +2105,16 @@ public final class E {
     return blockContainer("search", fragments);
   }
 
+  public static BlockContainerElement search(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("search", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("search", all);
+  }
+
   public static BlockContainerElement search(CharSequence... textContent) {
     return blockContainer("search", textContent);
   }
@@ -1380,6 +2129,16 @@ public final class E {
 
   public static BlockContainerElement section(Iterable<Frag_I<?>> fragments) {
     return blockContainer("section", fragments);
+  }
+
+  public static BlockContainerElement section(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("section", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("section", all);
   }
 
   public static BlockContainerElement section(CharSequence... textContent) {
@@ -1398,6 +2157,16 @@ public final class E {
     return inlineContainer("select", fragments);
   }
 
+  public static InlineContainerElement select(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("select", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("select", all);
+  }
+
   public static InlineContainerElement select(CharSequence... textContent) {
     return inlineContainer("select", textContent);
   }
@@ -1412,6 +2181,17 @@ public final class E {
 
   public static InlineContainerElement selectedcontent(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("selectedcontent", fragments);
+  }
+
+  public static InlineContainerElement selectedcontent(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("selectedcontent", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("selectedcontent", all);
   }
 
   public static InlineContainerElement selectedcontent(CharSequence... textContent) {
@@ -1430,6 +2210,16 @@ public final class E {
     return inlineContainer("slot", fragments);
   }
 
+  public static InlineContainerElement slot(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("slot", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("slot", all);
+  }
+
   public static InlineContainerElement slot(CharSequence... textContent) {
     return inlineContainer("slot", textContent);
   }
@@ -1444,6 +2234,16 @@ public final class E {
 
   public static InlineContainerElement small(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("small", fragments);
+  }
+
+  public static InlineContainerElement small(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("small", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("small", all);
   }
 
   public static InlineContainerElement small(CharSequence... textContent) {
@@ -1470,6 +2270,16 @@ public final class E {
     return inlineContainer("span", fragments);
   }
 
+  public static InlineContainerElement span(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("span", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("span", all);
+  }
+
   public static InlineContainerElement span(CharSequence... textContent) {
     return inlineContainer("span", textContent);
   }
@@ -1484,6 +2294,16 @@ public final class E {
 
   public static InlineContainerElement strong(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("strong", fragments);
+  }
+
+  public static InlineContainerElement strong(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("strong", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("strong", all);
   }
 
   public static InlineContainerElement strong(CharSequence... textContent) {
@@ -1514,6 +2334,16 @@ public final class E {
     return inlineContainer("sub", fragments);
   }
 
+  public static InlineContainerElement sub(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("sub", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("sub", all);
+  }
+
   public static InlineContainerElement sub(CharSequence... textContent) {
     return inlineContainer("sub", textContent);
   }
@@ -1528,6 +2358,16 @@ public final class E {
 
   public static BlockContainerElement summary(Iterable<Frag_I<?>> fragments) {
     return blockContainer("summary", fragments);
+  }
+
+  public static BlockContainerElement summary(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("summary", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("summary", all);
   }
 
   public static BlockContainerElement summary(CharSequence... textContent) {
@@ -1546,6 +2386,16 @@ public final class E {
     return inlineContainer("sup", fragments);
   }
 
+  public static InlineContainerElement sup(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("sup", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("sup", all);
+  }
+
   public static InlineContainerElement sup(CharSequence... textContent) {
     return inlineContainer("sup", textContent);
   }
@@ -1560,6 +2410,16 @@ public final class E {
 
   public static InlineContainerElement svg(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("svg", fragments);
+  }
+
+  public static InlineContainerElement svg(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("svg", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("svg", all);
   }
 
   public static InlineContainerElement svg(CharSequence... textContent) {
@@ -1578,6 +2438,16 @@ public final class E {
     return blockContainer("table", fragments);
   }
 
+  public static BlockContainerElement table(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("table", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("table", all);
+  }
+
   public static BlockContainerElement table(CharSequence... textContent) {
     return blockContainer("table", textContent);
   }
@@ -1592,6 +2462,16 @@ public final class E {
 
   public static BlockContainerElement tbody(Iterable<Frag_I<?>> fragments) {
     return blockContainer("tbody", fragments);
+  }
+
+  public static BlockContainerElement tbody(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("tbody", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("tbody", all);
   }
 
   public static BlockContainerElement tbody(CharSequence... textContent) {
@@ -1610,6 +2490,16 @@ public final class E {
     return blockContainer("td", fragments);
   }
 
+  public static BlockContainerElement td(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("td", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("td", all);
+  }
+
   public static BlockContainerElement td(CharSequence... textContent) {
     return blockContainer("td", textContent);
   }
@@ -1624,6 +2514,17 @@ public final class E {
 
   public static InlineContainerElement template(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("template", fragments);
+  }
+
+  public static InlineContainerElement template(Frag_I<?> first,
+      Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("template", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("template", all);
   }
 
   public static InlineContainerElement template(CharSequence... textContent) {
@@ -1654,6 +2555,16 @@ public final class E {
     return blockContainer("tfoot", fragments);
   }
 
+  public static BlockContainerElement tfoot(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("tfoot", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("tfoot", all);
+  }
+
   public static BlockContainerElement tfoot(CharSequence... textContent) {
     return blockContainer("tfoot", textContent);
   }
@@ -1668,6 +2579,16 @@ public final class E {
 
   public static BlockContainerElement th(Iterable<Frag_I<?>> fragments) {
     return blockContainer("th", fragments);
+  }
+
+  public static BlockContainerElement th(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("th", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("th", all);
   }
 
   public static BlockContainerElement th(CharSequence... textContent) {
@@ -1686,6 +2607,16 @@ public final class E {
     return blockContainer("thead", fragments);
   }
 
+  public static BlockContainerElement thead(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("thead", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("thead", all);
+  }
+
   public static BlockContainerElement thead(CharSequence... textContent) {
     return blockContainer("thead", textContent);
   }
@@ -1700,6 +2631,16 @@ public final class E {
 
   public static InlineContainerElement time(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("time", fragments);
+  }
+
+  public static InlineContainerElement time(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("time", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("time", all);
   }
 
   public static InlineContainerElement time(CharSequence... textContent) {
@@ -1730,6 +2671,16 @@ public final class E {
     return blockContainer("tr", fragments);
   }
 
+  public static BlockContainerElement tr(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("tr", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("tr", all);
+  }
+
   public static BlockContainerElement tr(CharSequence... textContent) {
     return blockContainer("tr", textContent);
   }
@@ -1754,6 +2705,16 @@ public final class E {
     return inlineContainer("u", fragments);
   }
 
+  public static InlineContainerElement u(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("u", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("u", all);
+  }
+
   public static InlineContainerElement u(CharSequence... textContent) {
     return inlineContainer("u", textContent);
   }
@@ -1768,6 +2729,16 @@ public final class E {
 
   public static BlockContainerElement ul(Iterable<Frag_I<?>> fragments) {
     return blockContainer("ul", fragments);
+  }
+
+  public static BlockContainerElement ul(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return blockContainer("ul", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return blockContainer("ul", all);
   }
 
   public static BlockContainerElement ul(CharSequence... textContent) {
@@ -1786,6 +2757,16 @@ public final class E {
     return inlineContainer("var", fragments);
   }
 
+  public static InlineContainerElement var(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("var", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("var", all);
+  }
+
   public static InlineContainerElement var() {
     return inlineContainer("var");
   }
@@ -1796,6 +2777,16 @@ public final class E {
 
   public static InlineContainerElement video(Iterable<Frag_I<?>> fragments) {
     return inlineContainer("video", fragments);
+  }
+
+  public static InlineContainerElement video(Frag_I<?> first, Iterable<? extends Frag_I<?>> rest) {
+    if (rest == null) {
+      return inlineContainer("video", new Frag_I<?>[] {first, null});
+    }
+    var all = new ArrayList<Frag_I<?>>();
+    all.add(first);
+    rest.forEach(all::add);
+    return inlineContainer("video", all);
   }
 
   public static InlineContainerElement video(CharSequence... textContent) {

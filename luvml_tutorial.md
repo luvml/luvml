@@ -109,7 +109,7 @@ a(href("/x"), attr("hx-get", "/y"))             // any attribute by name
 
 ## Fragments
 
-`frags(...)` is a group of fragments that flattens into its parent, and mixes strings and fragments like element content. Use it instead of `List<Frag_I<?>>`; `frags(list)` wraps a list.
+`frags(...)` is a group of fragments that flattens into its parent, and mixes strings and fragments like element content. Use it instead of `List<Frag_I<?>>`; `frags(list)` wraps a list. Since 2.8 an element also takes one leading child or attribute and then a collection: `ul(id("l"), rows)` with `rows` any `List` or `Set` of fragments.
 
 ```java
 var items = frags(li("Apple"), li("Banana"));
